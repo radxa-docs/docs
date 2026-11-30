@@ -20,6 +20,8 @@ When using the 40-pin GPIO interface, pay attention to the wiring of the pins an
 
 Dragon Q8B supports connecting external devices to the onboard GPIO pins and provides multiple multiplexed functions, including UART, SPI, and I2C.
 
+Native I3C communication requires an I3C host interface separate from the 40-pin GPIO header.
+
 <TabItem value="Dragon Q8B">
      <div className='gpio_style' style={{ overflow :"auto"}} >
 | Function4       | Function3     | Function2         | Function1      | Function0 | Pin#                             | Pin#                            | Function0 | Function1    | Function2         | Function3     |

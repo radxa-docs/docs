@@ -20,6 +20,8 @@ sidebar_position: 9
 
 Dragon Q8B 支持通过板载 GPIO 引脚连接外部设备，并支持 UART、SPI、I2C 等多种复用功能。
 
+原生 I3C 通信需要使用独立于 40-Pin GPIO 排针的 I3C 主控接口。
+
 <TabItem value="Dragon Q8B">
      <div className='gpio_style' style={{ overflow :"auto"}} >
 | Function4       | Function3     | Function2         | Function1      | Function0 | Pin#                             | Pin#                            | Function0 | Function1    | Function2         | Function3     |
