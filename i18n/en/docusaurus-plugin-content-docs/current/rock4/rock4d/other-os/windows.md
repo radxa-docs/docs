@@ -59,6 +59,11 @@ The NPU driver running Llama 3.2 1B. Screenshot from the woa-rk3576 project (git
 1. Enter MaskROM mode: connect the upper USB 3.0 port of the ROCK 4D to the computer with the USB-A to USB-A cable, then hold the MaskROM button while plugging in the power supply. The computer sees USB device `2207:350e`. On a Windows computer, first install the WinUSB driver for it with [Zadig](https://zadig.akeo.ie/).
 2. Write the UEFI firmware: in Maskrom Studio, choose Radxa ROCK 4D and write the firmware to the SPI NOR. The browser tool [flash.gahingwoo.com](https://flash.gahingwoo.com/) (Chrome or Edge) also works, or download `ROCK4D-spi-edk2-<version>.img` from the [edk2-rk3576 releases](https://github.com/gahingwoo/edk2-rk3576/releases/latest) and write it with `rkdeveloptool wl 0`. Windows needs firmware 0.5.0 or later.
 3. Install Windows: put the NVMe SSD in a USB enclosure on the computer, then in Maskrom Studio's Simple mode choose the ROCK 4D and the Windows image. It writes Windows 11 and the RK3576 driver package to the NVMe drive.
+
+   ![Choosing the board in Maskrom Studio](/img/rock4/4d/windows-maskrom-studio-board-en.webp)
+
+   Screenshot from Maskrom Studio (github.com/gahingwoo/maskrom-studio).
+
 4. Put the NVMe SSD back in the ROCK 4D and power on. The firmware lists it as "Windows 11" and boots it by default. At power-on the firmware shows its system picker:
 
 ![The firmware's system picker](/img/rock4/4d/windows-boot-picker.webp)
@@ -73,7 +78,7 @@ Maskrom Studio can write Armbian to a microSD card together with Windows (this c
 
 ![Choosing an Armbian image in Maskrom Studio](/img/rock4/4d/windows-maskrom-studio-armbian-en.webp)
 
-Screenshot from the maskrom-studio project (github.com/gahingwoo/maskrom-studio).
+Screenshot from Maskrom Studio (github.com/gahingwoo/maskrom-studio).
 
 ## Recovery
 
