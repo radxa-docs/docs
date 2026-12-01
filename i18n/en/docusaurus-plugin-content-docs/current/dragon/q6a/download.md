@@ -8,18 +8,30 @@ sidebar_position: 150
 
 :::info Latest system image releases
 
-- [Dragon Q6A](https://github.com/radxa-build/radxa-dragon-q6a/releases)
+- [Dragon Q6A (Ubuntu 24.04)](https://github.com/radxa-build/radxa-dragon-q6a/releases)
+- [Dragon Midstream (Ubuntu 26.04)](https://github.com/radxa-build/radxa-dragon-midstream/releases)
 
-This page hosts the latest official and test system images. Test releases begin with `t`, and official releases begin with `r`.
+These pages host official and test system images. Test releases begin with `t`, and official releases begin with `r`.
 
 :::
 
 ### Radxa OS
 
-**Note**: When using R1 or higher version system images, please use [BIOS firmware](#boot-firmware) version 20251230 or newer.
+#### Ubuntu 24.04
+
+We recommend [BIOS firmware](#boot-firmware) version 260120.
 
 - [radxa-dragon-q6a_noble_gnome_r2.output_512.img.xz](https://github.com/radxa-build/radxa-dragon-q6a/releases/download/rsdk-r2/radxa-dragon-q6a_noble_gnome_r2.output_512.img.xz): For booting from microSD card / USB drive / eMMC / NVMe
 - [radxa-dragon-q6a_noble_gnome_r2.output_4096.img.xz](https://github.com/radxa-build/radxa-dragon-q6a/releases/download/rsdk-r2/radxa-dragon-q6a_noble_gnome_r2.output_4096.img.xz): For booting from UFS
+
+#### Ubuntu 26.04 (r8)
+
+Use [BIOS firmware](#boot-firmware) version 260916 with these images.
+
+- [radxa-dragon-midstream_resolute_gnome_r8.output_512.img.xz](https://github.com/radxa-build/radxa-dragon-midstream/releases/download/rsdk-r8/radxa-dragon-midstream_resolute_gnome_r8.output_512.img.xz): For booting from microSD card / USB drive / eMMC / NVMe
+- [radxa-dragon-midstream_resolute_gnome_r8.output_4096.img.xz](https://github.com/radxa-build/radxa-dragon-midstream/releases/download/rsdk-r8/radxa-dragon-midstream_resolute_gnome_r8.output_4096.img.xz): For booting from UFS
+
+See the [Radxa OS release notes](https://dl.radxa.com/dragon/q6a/images/radxa-q6a-radxaos-release-notes.md) for changes in this release.
 
 :::note Usage note
 
@@ -55,7 +67,7 @@ The terminal will output something like the following. The `260120` portion indi
 
 2. System Boot Issues
 
-If the system fails to boot properly, you can try re-flashing the latest BIOS firmware.
+If the system fails to boot properly, try re-flashing the BIOS firmware that matches your system image.
 
 :::
 
@@ -131,11 +143,12 @@ For detailed steps on flashing the BIOS firmware, please refer to the [Flashing 
 
   :::
 
-  - [BIOS Firmware - 260916](https://dl.radxa.com/dragon/q6a/images/dragon-q6a_flat_build_wp_260916.zip)
+  - [BIOS Firmware - 260120](https://dl.radxa.com/dragon/q6a/images/dragon-q6a_flat_build_wp_260120.zip) (for Radxa OS Ubuntu 24.04)
+  - [BIOS Firmware - 260916](https://dl.radxa.com/dragon/q6a/images/dragon-q6a_flat_build_wp_260916.zip) (for Radxa OS Ubuntu 26.04, such as r8)
 
   :::warning Version compatibility
 
-  The 260916 changelog states that it is compatible with and tested on Radxa OS (Ubuntu 26), and explicitly **not compatible with Radxa OS (Ubuntu 24)**. Check your current OS version before flashing to confirm it matches the BIOS version.
+  BIOS firmware version 260916 **is incompatible with Radxa OS Ubuntu 24.04**. Check that the BIOS firmware version matches your system image before flashing.
 
   :::
 

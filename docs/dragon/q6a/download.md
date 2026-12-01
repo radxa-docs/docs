@@ -8,18 +8,30 @@ sidebar_position: 150
 
 :::info 最新系统镜像发布页面
 
-- [Dragon Q6A](https://github.com/radxa-build/radxa-dragon-q6a/releases)
+- [Dragon Q6A（Ubuntu 24.04）](https://github.com/radxa-build/radxa-dragon-q6a/releases)
+- [Dragon Midstream（Ubuntu 26.04）](https://github.com/radxa-build/radxa-dragon-midstream/releases)
 
-该页面会发布最新的正式版本和测试版本的系统镜像，测试版本以 `t` 开头，正式版本以 `r` 开头。
+镜像发布页提供正式版和测试版，测试版本以 `t` 开头，正式版本以 `r` 开头。
 
 :::
 
 ### Radxa OS
 
-**说明**：R1 或更高版本的系统镜像时，请使用 20251230 或更新版本的 [BIOS 固件](#启动固件)。
+#### Ubuntu 24.04
+
+建议使用 260120 版 [BIOS 固件](#启动固件)。
 
 - [radxa-dragon-q6a_noble_gnome_r2.output_512.img.xz](https://github.com/radxa-build/radxa-dragon-q6a/releases/download/rsdk-r2/radxa-dragon-q6a_noble_gnome_r2.output_512.img.xz)：适用于 microSD 卡 / U 盘 / eMMC / NVMe 启动系统
 - [radxa-dragon-q6a_noble_gnome_r2.output_4096.img.xz](https://github.com/radxa-build/radxa-dragon-q6a/releases/download/rsdk-r2/radxa-dragon-q6a_noble_gnome_r2.output_4096.img.xz)：适用于 UFS 启动系统
+
+#### Ubuntu 26.04（r8）
+
+请搭配 260916 版 [BIOS 固件](#启动固件)使用。
+
+- [radxa-dragon-midstream_resolute_gnome_r8.output_512.img.xz](https://github.com/radxa-build/radxa-dragon-midstream/releases/download/rsdk-r8/radxa-dragon-midstream_resolute_gnome_r8.output_512.img.xz)：适用于 microSD 卡 / U 盘 / eMMC / NVMe 启动系统
+- [radxa-dragon-midstream_resolute_gnome_r8.output_4096.img.xz](https://github.com/radxa-build/radxa-dragon-midstream/releases/download/rsdk-r8/radxa-dragon-midstream_resolute_gnome_r8.output_4096.img.xz)：适用于 UFS 启动系统
+
+有关版本变更，请参阅 [Radxa OS 发布说明](https://dl.radxa.com/dragon/q6a/images/radxa-q6a-radxaos-release-notes.md)。
 
 :::note 使用提示
 
@@ -55,7 +67,7 @@ sudo dmidecode -s bios-version
 
 2. 系统启动异常
 
-若系统无法正常启动，可以尝试重新烧录最新 BIOS 固件。
+若系统无法正常启动，可以尝试重新烧录与当前系统镜像匹配的 BIOS 固件。
 
 :::
 
@@ -131,11 +143,12 @@ Dragon Q6A 出厂默认烧录 BIOS 固件，正常情况下无需烧录启动固
 
   :::
 
-  - [BIOS 固件 - 260916](https://dl.radxa.com/dragon/q6a/images/dragon-q6a_flat_build_wp_260916.zip)
+  - [BIOS 固件 - 260120](https://dl.radxa.com/dragon/q6a/images/dragon-q6a_flat_build_wp_260120.zip)（适用于 Radxa OS Ubuntu 24.04）
+  - [BIOS 固件 - 260916](https://dl.radxa.com/dragon/q6a/images/dragon-q6a_flat_build_wp_260916.zip)（适用于 Radxa OS Ubuntu 26.04，如 r8）
 
   :::warning 版本兼容性
 
-  260916 更新日志标注其已测试适配 Radxa OS (Ubuntu 26)，并明确**不兼容 Radxa OS (Ubuntu 24)**。刷入前请先核对当前系统版本，确认与 BIOS 版本匹配。
+  260916 版 BIOS **不兼容 Radxa OS Ubuntu 24.04**。刷入前请核对系统镜像和 BIOS 固件版本。
 
   :::
 
