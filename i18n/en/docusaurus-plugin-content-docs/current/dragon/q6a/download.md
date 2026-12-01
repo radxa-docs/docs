@@ -9,7 +9,7 @@ sidebar_position: 150
 :::info Latest system image releases
 
 - [Dragon Q6A (Ubuntu 24.04)](https://github.com/radxa-build/radxa-dragon-q6a/releases)
-- [Dragon Midstream (Ubuntu 26.04)](https://github.com/radxa-build/radxa-dragon-midstream/releases)
+- [Dragon Q6A (Ubuntu 26.04)](https://github.com/radxa-build/radxa-dragon-midstream/releases) requires [BIOS firmware](#boot-firmware) version 260916.
 
 These pages host official and test system images. Test releases begin with `t`, and official releases begin with `r`.
 
