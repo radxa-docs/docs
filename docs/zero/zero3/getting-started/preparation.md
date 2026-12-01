@@ -28,9 +28,9 @@ microSD 卡，容量不小于 8GB, 用于系统启动盘
 
 ### 网络连接
 
-ROCK 3W 板载了 Wi-Fi 模块，可以通过 Wi-Fi 接入网络。
+Radxa ZERO 3W 可以通过板载 Wi-Fi 接入网络。
 
-ROCK 3E 没有板载 Wi-Fi 模块，它有以太网口，可以通过以太网接入网络。
+Radxa ZERO 3E 没有板载 Wi-Fi，使用 RJ45 以太网口接入网络。需要本地显示时，可以同时通过 Micro HDMI 连接显示器。
 
 ### Type-C Hub
 
