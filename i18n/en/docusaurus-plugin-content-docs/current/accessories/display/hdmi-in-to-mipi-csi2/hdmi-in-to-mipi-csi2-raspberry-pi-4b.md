@@ -5,11 +5,14 @@ doc_kind: page
 
 # Use with Raspberry Pi 4B
 
-Use the Radxa 4K HDMI IN to MIPI CSI-2 Adapter to capture HDMI video on a Raspberry Pi 4B through its 2-lane MIPI CSI-2 interface. To capture audio as well, connect I2S and enable the overlay's `audio` option.
+Use the Radxa 4K HDMI IN to MIPI CSI-2 Adapter with a Raspberry Pi 4B to capture HDMI video and audio.
 
-The driver project lists Debian 13.7 (trixie, `aarch64`) with kernel `6.18.60+rpt-rpi-v8` as its tested Pi 4 environment. The steps below are for 64-bit Raspberry Pi OS. Verify compatibility if you use a different operating system or kernel version.
+- **Video** is captured through the Raspberry Pi 4B’s 2-lane MIPI CSI-2 interface.
+- **Audio** is captured through the Raspberry Pi 4B’s I2S interface. Connect the I2S signals and enable the overlay’s `audio` option.
 
-The adapter accepts HDMI input up to 4K at 30 fps. The driver project lists a capture limit of 2560 × 1440 at 30 fps for the Pi 4B's 2-lane CSI-2 link. For the first test, set your HDMI source to 1920 × 1080 at 60 fps. For audio capture, set the source to output stereo PCM over HDMI.
+These steps are for 64-bit Raspberry Pi OS. Video capture on the Pi 4B was tested with a 6.18 kernel. The RK628 driver also works with PiKVM. See [Further reading](#further-reading) for the PiKVM installation guide and tested environments.
+
+The adapter accepts HDMI input up to 4K at 30 fps. The Pi 4B uses a 2-lane CSI-2 interface, which limits capture to 2560 × 1440 at 30 fps in this setup. For the first test, set your HDMI source to 1920 × 1080 at 60 fps.
 
 ## Hardware connections
 
@@ -41,17 +44,9 @@ For audio capture, also connect the pins below. Leave `I2S_MCLK` unconnected. Yo
 
 ## Install the driver and enable the overlay
 
-Check the operating system, architecture, and running kernel.
+Installing from a `.deb` package is recommended. You can also download the source and run the installation script. Choose either method below, then configure the overlay and reboot.
 
-```bash
-cat /etc/os-release
-uname -m
-uname -r
-```
-
-Choose one installation method. Both use DKMS and require headers that match the running kernel. If APT cannot find the matching headers, check your package sources and installed kernel version. If you just upgraded the kernel, reboot into the updated kernel and check again.
-
-### Install from a `.deb` package
+### Install from a `.deb` package (recommended)
 
 Download the `rk628-rpi-dkms` package and run the commands below from the download directory. Replace `PACKAGE.deb` with the downloaded filename. [Driver releases](https://github.com/NujoulDev/rk628-rpi-driver/releases)
 
@@ -102,16 +97,46 @@ dtoverlay=rk628-pi4,audio
 
 Disable any other overlay that uses the same CSI connector or I2S pins, then run `sudo reboot`.
 
-## Check devices and configure video
+## Check devices and configure video capture
+
+Install the configuration tools and check that the RK628 devices were created after reboot.
 
 ```bash
 sudo apt update
 sudo apt install v4l-utils
 ls -l /dev/rk628-*
+```
+
+All three device aliases below should be present. This example shows only the link targets. The target device numbers may differ.
+
+```text
+/dev/rk628-media -> media0
+/dev/rk628-subdev -> v4l-subdev0
+/dev/rk628-video -> video0
+```
+
+| Device path | Purpose |
+| --- | --- |
+| `/dev/rk628-video` | Capture video and query HDMI input timings |
+| `/dev/rk628-media` | Inspect the capture pipeline; also used by the automatic configuration service |
+| `/dev/rk628-subdev` | Query RK628 audio status |
+
+Then check the driver log.
+
+```bash
 sudo dmesg | grep -i rk628
 ```
 
-Use `/dev/rk628-video` to capture video and query HDMI input timings, and `/dev/rk628-subdev` to query audio status. If the video device is missing, check `dkms status`, `config.txt`, and the FPC, INT, and DET connections.
+When the driver loads correctly, the log should contain messages similar to these:
+
+```text
+RK628 I2C driver version: 00.01.00
+rk628 version is: RK628F/H (20230321)
+rk628-csi-v4l2 found @ 0xa0 (rk3x-i2c)
+rk628_csi_format_change: New format: 1920x1080p60.00 (2200x1125)
+```
+
+Once all three aliases are present and the log shows that RK628 was detected, choose either video configuration method below. If a device is missing or the log reports errors, check `dkms status`, `config.txt`, and the FPC, INT, and DET connections.
 
 ### Configure manually
 
@@ -128,7 +153,7 @@ After switching sources, changing the input resolution, or reconnecting HDMI, st
 
 ### Configure automatically with `rk628-media-initd` (optional)
 
-The service waits for a stable HDMI signal and configures capture once per start. After installing it, look for `Ready:` in the current boot log before starting capture. After changing an HDMI input, stop capture and restart the service. [media-initd installation guide](https://github.com/NujoulDev/rk628-media-initd#readme)
+Follow the [media-initd installation guide](https://github.com/NujoulDev/rk628-media-initd#readme) to install the service. Each time the service starts, it waits for a stable HDMI signal and configures the capture device once. Look for `Ready:` in the current boot log before starting capture. After switching sources, changing the input resolution, or reconnecting HDMI, stop capture and restart the service.
 
 ```bash
 systemctl status rk628-media-initd.service
@@ -137,7 +162,7 @@ sudo journalctl -u rk628-media-initd.service -b
 sudo systemctl restart rk628-media-initd.service
 ```
 
-## Verify video capture and preview
+## Capture HDMI video
 
 Capture 300 frames to `/dev/null` and check the reported frame rate and dropped frames. The command should finish normally at a frame rate close to the HDMI input. If it hangs or reports a `VIDIOC_STREAMON` error, press `Ctrl+C`, check whether another process is using the capture device, and verify the input timings and capture format.
 
@@ -161,7 +186,7 @@ gst-launch-1.0 -e \
 
 If V4L2 capture works but the preview is blank or reports a negotiation error, check that you are running it from a local graphical session. Try removing `io-mode=dmabuf` and adding `videoconvert !` before `glimagesink`.
 
-## Verify audio capture and playback (optional)
+## Record HDMI audio
 
 Confirm that the I2S and ground wires are connected, `dtoverlay=rk628-pi4,audio` is enabled, and the source is playing sound over HDMI.
 
@@ -181,7 +206,7 @@ aplay rk628-audio.wav
 
 If the sound card appears but the recording is silent, check the HDMI source's audio output and sample rate. Then try recording again while video capture is running in another terminal. To choose a different playback device, use `aplay -l` to list the devices and select one with `aplay -D`.
 
-### Preview video and audio together
+## Play video and audio together
 
 Stop the earlier capture and recording commands. On the Pi 4B desktop, select the audio output device. The example uses `pulsesink`, which requires a PulseAudio-compatible desktop service. If `gst-inspect-1.0 pulsesink` cannot find the plugin, install `gstreamer1.0-pulseaudio` and try again.
 
