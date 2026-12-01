@@ -3,13 +3,16 @@ sidebar_position: 3
 doc_kind: page
 ---
 
-# 搭配树莓派 4B 使用
+# 搭配 树莓派 4B 使用
 
-在树莓派 4B 上使用瑞莎 4K HDMI IN 转 MIPI CSI-2 转接板，通过 2-lane MIPI CSI-2 采集 HDMI 视频。需要采集声音时，在视频接线的基础上连接 I2S，并启用音频参数。
+树莓派 4B 可搭配瑞莎 4K HDMI IN 转 MIPI CSI-2 转接板采集 HDMI 视频和音频。
 
-上游驱动 README 列出的 Pi 4 测试环境为 Debian 13.7（trixie，`aarch64`），内核 `6.18.60+rpt-rpi-v8`。以下步骤面向 64 位 Raspberry Pi OS，其他系统或内核版本需要单独验证。
+- **视频**通过树莓派 4B 的 2-lane MIPI CSI-2 接口采集。
+- **音频**通过树莓派 4B 的 I2S 接口采集，需要连接 I2S 信号线并启用音频参数。
 
-转接板最高可接收 4K @ 30 fps 的 HDMI 输入。Pi 4B 使用 2-lane CSI-2，驱动项目标注该链路最高可采集 2560 × 1440 @ 30 fps。首次调试建议将 HDMI 信号源设为 1920 × 1080 @ 60 fps。采集音频时，请将 HDMI 音频设为双声道 PCM。
+以下步骤适用于 64 位 Raspberry Pi OS。Pi 4B 已在 6.18 系列内核上验证取流。RK628 驱动也可用于 PiKVM，安装指南和具体测试环境见[扩展阅读](#扩展阅读)。
+
+转接板最高可接收 4K @ 30 fps 的 HDMI 输入。Pi 4B 使用 2-lane CSI-2，所以实际最高可采集 2560 × 1440 @ 30 fps。首次调试建议将 HDMI 信号源设为 1920 × 1080 @ 60 fps。
 
 ## 硬件连接
 
@@ -41,15 +44,7 @@ doc_kind: page
 
 ## 安装驱动并启用 overlay
 
-先记录系统版本、架构和当前内核。
-
-```bash
-cat /etc/os-release
-uname -m
-uname -r
-```
-
-选择一种驱动安装方式。两种方式都使用 DKMS，都需要与当前运行内核匹配的头文件。如果 APT 找不到对应头文件，先检查软件源、已安装内核与当前运行内核是否一致。若刚更新过内核，重启进入新内核后再重新检查。
+推荐下载 `.deb` 安装包，也可以下载源码并运行安装脚本。选择下面任意一种方式，安装完成后继续配置 overlay 并重启。
 
 ### 从 `.deb` 安装（推荐）
 
@@ -102,20 +97,50 @@ dtoverlay=rk628-pi4,audio
 
 若已启用占用同一个 CSI 接口或 I2S 引脚的 overlay，先停用冲突项，再执行 `sudo reboot`。
 
-## 检查设备并配置视频
+## 检查设备并配置视频采集
+
+安装配置工具，并检查重启后是否已创建 RK628 设备。
 
 ```bash
 sudo apt update
 sudo apt install v4l-utils
 ls -l /dev/rk628-*
+```
+
+应能看到以下三个设备别名。下面只列出链接关系，实际输出目标设备编号可能不同。
+
+```text
+/dev/rk628-media -> media0
+/dev/rk628-subdev -> v4l-subdev0
+/dev/rk628-video -> video0
+```
+
+| 设备路径 | 用途 |
+| --- | --- |
+| `/dev/rk628-video` | 采集视频、查询 HDMI 输入时序 |
+| `/dev/rk628-media` | 查看采集链路，供自动配置服务使用 |
+| `/dev/rk628-subdev` | 查询 RK628 音频状态 |
+
+再查看驱动日志。
+
+```bash
 sudo dmesg | grep -i rk628
 ```
 
-`/dev/rk628-video` 是 Pi 4B 的视频采集节点，也是查询 HDMI 输入时序的节点。`/dev/rk628-subdev` 用于查询音频状态。若没有视频节点，先检查 `dkms status`、`config.txt` 和 FPC、INT、DET 接线。
+正确加载驱动会有以下类似输出：
+
+```text
+RK628 I2C driver version: 00.01.00
+rk628 version is: RK628F/H (20230321)
+rk628-csi-v4l2 found @ 0xa0 (rk3x-i2c)
+rk628_csi_format_change: New format: 1920x1080p60.00 (2200x1125)
+```
+
+三个设备别名都存在且日志显示已识别 RK628 后，选择下面任意一种方式配置视频采集。若设备缺失或日志有错误，先检查 `dkms status`、`config.txt` 和 FPC、INT、DET 接线。
 
 ### 手动配置
 
-接通并打开 HDMI 信号源。先确认 `--query-dv-timings` 能返回有效时序，再设置采集尺寸。下例以 1920 × 1080 为例，输入不同则改为实际的 `Active width` 和 `Active height`。
+接通并打开 HDMI 信号源。先确认 `--query-dv-timings` 能返回有效时序，再设置采集尺寸。下例使用 1920 × 1080，输入不同则改为实际的 `Active width` 和 `Active height`。
 
 ```bash
 v4l2-ctl -d /dev/rk628-video --query-dv-timings
@@ -128,7 +153,7 @@ v4l2-ctl -d /dev/rk628-video --get-fmt-video
 
 ### 使用 `rk628-media-initd` 自动配置（可选）
 
-按上游说明安装服务。服务每次启动时等待 HDMI 信号稳定，并配置一次采集设备。在本次启动日志中确认有 `Ready:` 后再开始取流。切换输入源、改变分辨率或重新插拔 HDMI 后，先停止取流，再重启服务。 [media-initd 安装说明](https://github.com/NujoulDev/rk628-media-initd#readme)
+按 [media-initd 安装说明](https://github.com/NujoulDev/rk628-media-initd#readme) 安装服务。服务每次启动时等待 HDMI 信号稳定，并配置一次采集设备。在本次启动日志中确认有 `Ready:` 后再开始取流。切换输入源、改变分辨率或重新插拔 HDMI 后，先停止取流，再重启服务。
 
 ```bash
 systemctl status rk628-media-initd.service
@@ -137,7 +162,7 @@ sudo journalctl -u rk628-media-initd.service -b
 sudo systemctl restart rk628-media-initd.service
 ```
 
-## 验证视频采集与预览
+## 采集 HDMI 视频
 
 先验证能否取流。以下命令将 300 帧写入 `/dev/null`，用于观察帧率和是否持续丢帧。命令应正常结束，帧率应接近信号源的输出帧率。若一直等待或遇到 `VIDIOC_STREAMON`，按 `Ctrl+C` 退出，检查是否有其他程序占用采集设备，并重新核对时序和格式。
 
@@ -161,7 +186,7 @@ gst-launch-1.0 -e \
 
 如果 V4L2 取流通过、桌面预览却黑屏或协商失败，先确认命令在本机图形桌面终端执行。可去掉 `io-mode=dmabuf`，并在 `glimagesink` 前插入 `videoconvert !` 再试。
 
-## 验证音频采集与播放（可选）
+## 录制 HDMI 音频
 
 先确认已按接线表连接 I2S 和 GND，启用了 `dtoverlay=rk628-pi4,audio`，且信号源正在通过 HDMI 播放声音。
 
@@ -181,7 +206,7 @@ aplay rk628-audio.wav
 
 如果声卡存在但录音无声，先检查 HDMI 源的音频输出设备和实际采样率，再尝试保持另一终端的视频取流运行，同时重新录音。若要用默认播放设备之外的声卡，先用 `aplay -l` 查找设备，再通过 `aplay -D` 指定。
 
-### 同时预览视频和音频
+## 同时播放视频与声音
 
 先退出前面的取流和录音程序。在树莓派本机桌面选择音频输出设备。下例使用 `pulsesink`，需要桌面会话提供 PulseAudio 或兼容服务。若 `gst-inspect-1.0 pulsesink` 提示找不到插件，可安装 `gstreamer1.0-pulseaudio` 后重试。
 
@@ -209,5 +234,5 @@ gst-launch-1.0 -e \
 
 使用 PiKVM OS 的用户可前往 `pikvm-rk628` 项目获取树莓派 4 的预配置镜像，或按指南手动安装。 [PiKVM OS 中文安装指南](https://github.com/NujoulDev/pikvm-rk628/blob/main/README.zh-CN.md)
 
-- [RK628 树莓派驱动和上游测试环境](https://github.com/NujoulDev/rk628-rpi-driver#tested-environments)
+- [RK628 树莓派驱动和测试环境](https://github.com/NujoulDev/rk628-rpi-driver#tested-environments)
 - [转接板接口与配件规格](./README.md)
