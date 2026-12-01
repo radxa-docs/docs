@@ -8,7 +8,7 @@ sidebar_position: 150
 
 :::info 最新系统镜像发布页面
 
-- [Dragon Q6A（Ubuntu 24.04）](https://github.com/radxa-build/radxa-dragon-q6a/releases)
+- [Dragon Q6A（Ubuntu 24.04）](https://github.com/radxa-build/radxa-dragon-q6a/releases)，需搭配 260120 版本的 [BIOS 固件](#启动固件)。
 - [Dragon Q6A（Ubuntu 26.04）](https://github.com/radxa-build/radxa-dragon-midstream/releases)，需搭配 260916 版本的 [BIOS 固件](#启动固件)。
 
 镜像发布页提供正式版和测试版，测试版本以 `t` 开头，正式版本以 `r` 开头。
@@ -19,7 +19,7 @@ sidebar_position: 150
 
 #### Ubuntu 24.04
 
-建议使用 260120 版 [BIOS 固件](#启动固件)。
+请搭配 260120 版 [BIOS 固件](#启动固件)使用。
 
 - [radxa-dragon-q6a_noble_gnome_r2.output_512.img.xz](https://github.com/radxa-build/radxa-dragon-q6a/releases/download/rsdk-r2/radxa-dragon-q6a_noble_gnome_r2.output_512.img.xz)：适用于 microSD 卡 / U 盘 / eMMC / NVMe 启动系统
 - [radxa-dragon-q6a_noble_gnome_r2.output_4096.img.xz](https://github.com/radxa-build/radxa-dragon-q6a/releases/download/rsdk-r2/radxa-dragon-q6a_noble_gnome_r2.output_4096.img.xz)：适用于 UFS 启动系统

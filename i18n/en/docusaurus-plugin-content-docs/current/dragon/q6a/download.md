@@ -8,7 +8,7 @@ sidebar_position: 150
 
 :::info Latest system image releases
 
-- [Dragon Q6A (Ubuntu 24.04)](https://github.com/radxa-build/radxa-dragon-q6a/releases)
+- [Dragon Q6A (Ubuntu 24.04)](https://github.com/radxa-build/radxa-dragon-q6a/releases) requires [BIOS firmware](#boot-firmware) version 260120.
 - [Dragon Q6A (Ubuntu 26.04)](https://github.com/radxa-build/radxa-dragon-midstream/releases) requires [BIOS firmware](#boot-firmware) version 260916.
 
 These pages host official and test system images. Test releases begin with `t`, and official releases begin with `r`.
@@ -19,7 +19,7 @@ These pages host official and test system images. Test releases begin with `t`, 
 
 #### Ubuntu 24.04
 
-We recommend [BIOS firmware](#boot-firmware) version 260120.
+Use [BIOS firmware](#boot-firmware) version 260120 with these images.
 
 - [radxa-dragon-q6a_noble_gnome_r2.output_512.img.xz](https://github.com/radxa-build/radxa-dragon-q6a/releases/download/rsdk-r2/radxa-dragon-q6a_noble_gnome_r2.output_512.img.xz): For booting from microSD card / USB drive / eMMC / NVMe
 - [radxa-dragon-q6a_noble_gnome_r2.output_4096.img.xz](https://github.com/radxa-build/radxa-dragon-q6a/releases/download/rsdk-r2/radxa-dragon-q6a_noble_gnome_r2.output_4096.img.xz): For booting from UFS
