@@ -16,6 +16,10 @@ locale: zh
 
 - [Radxa Debian Trixie KDE R9](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r9/radxa-a733_trixie_kde_r9.output_512.img.xz)：适用于板载 eMMC 和 microSD 卡启动系统。
 
+:::tip 启动优先级
+CM-A7 优先从 microSD 卡启动，其次是板载 eMMC。
+:::
+
 ## 硬件设计
 
 ### 瑞莎 CM-A7
