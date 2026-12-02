@@ -40,9 +40,9 @@ USB 刷机使用，Loader 文件用于 USB 下载初始化。
 
 :::
 
-若没有清除过 SPI Flash，可以直接写入系统镜像到 microSD 卡 / UFS 模块 / NVME / eMMC 启动系统。
+对于配备板载 SPI Flash 且启动固件完好的 ROCK 4D，可将系统镜像写入 microSD 卡、UFS 模块或 NVMe SSD 后启动系统。仅无板载 SPI Flash 的 ROCK 4D 支持[从 eMMC 模块启动](./getting-started/install-system/emmc_system)。
 
-- 适用于 microSD 卡 / NVME SSD / U 盘 / eMMC 等介质启动的系统镜像： [Linux-SD-NVME-UDisk.img.xz](https://github.com/radxa-build/radxa-rk3576/releases/download/rsdk-r6/radxa-rk3576_bookworm_kde_r6.output_512.img.xz)
+- 适用于 microSD 卡、NVMe SSD、U 盘或 eMMC 模块（仅限无板载 SPI Flash 的型号）的系统镜像： [Linux-SD-NVME-UDisk.img.xz](https://github.com/radxa-build/radxa-rk3576/releases/download/rsdk-r6/radxa-rk3576_bookworm_kde_r6.output_512.img.xz)
 
 - 适用于 UFS 启动的系统镜像： [Linux-UFS.img.xz](https://github.com/radxa-build/radxa-rk3576/releases/download/rsdk-r6/radxa-rk3576_bookworm_kde_r6.output_4096.img.xz)
 
@@ -83,9 +83,12 @@ USB 刷机使用，Loader 文件用于 USB 下载初始化。
 百度网盘分享链接会定期更新镜像文件，推荐通过百度网盘下载获取最新镜像。
 
 **版本说明：**
+
 - **R 版本**：经过测试的稳定版本，推荐使用
 - **T 版本**：测试版本（仅用于评估）
+
 :::
+
 - [百度网盘下载（radxa-rk3576）](https://pan.baidu.com/s/56vG8RCxe-5T_27AWQcREGA#list/path=%2Fsharelink3108273493-988411983016443%2Fimage-release%2Fradxa-rk3576&parentPath=%2Fsharelink3108273493-988411983016443)
 
 ## 硬件设计

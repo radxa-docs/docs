@@ -40,9 +40,9 @@ This page provides the latest stable and testing system images. Testing versions
 
 :::
 
-If the SPI Flash has not been erased, you can directly write the system image to a microSD card / UFS module / NVMe / eMMC to boot the system.
+On ROCK 4D boards with onboard SPI Flash and intact boot firmware, you can write the system image directly to a microSD card, UFS module, or NVMe SSD and boot from it. Only ROCK 4D boards without onboard SPI Flash support [booting from an eMMC module](./getting-started/install-system/emmc_system).
 
-- System image for booting from microSD card / NVMe SSD / USB drive / eMMC: [Linux-SD-NVME-UDisk.img.xz](https://github.com/radxa-build/radxa-rk3576/releases/download/rsdk-r6/radxa-rk3576_bookworm_kde_r6.output_512.img.xz)
+- System image for booting from a microSD card, NVMe SSD, USB drive, or eMMC module (models without onboard SPI Flash only): [Linux-SD-NVME-UDisk.img.xz](https://github.com/radxa-build/radxa-rk3576/releases/download/rsdk-r6/radxa-rk3576_bookworm_kde_r6.output_512.img.xz)
 
 - System image for booting from UFS: [Linux-UFS.img.xz](https://github.com/radxa-build/radxa-rk3576/releases/download/rsdk-r6/radxa-rk3576_bookworm_kde_r6.output_4096.img.xz)
 
