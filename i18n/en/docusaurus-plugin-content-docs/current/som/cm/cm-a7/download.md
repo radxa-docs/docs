@@ -16,6 +16,10 @@ locale: en
 
 - [Radxa Debian Trixie KDE R9](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r9/radxa-a733_trixie_kde_r9.output_512.img.xz): For booting from onboard eMMC or a microSD card.
 
+:::tip Boot Order
+The CM-A7 tries to boot from the microSD card first, then from the onboard eMMC.
+:::
+
 ## Hardware Design
 
 ### Radxa CM-A7
