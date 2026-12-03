@@ -12,7 +12,7 @@ locale: zh
 
 瑞莎 CM-A7 是一款基于全志 A733 的系统模组（SoM），兼容树莓派 CM5 载板（RPi CM5 IO Board）。模组搭载 8 核 CPU、3 TOPS NPU 和最高可选 16 GB 的 LPDDR5 内存，适用于嵌入式开发、多媒体处理和边缘 AI 应用。
 
-模组集成 Wi-Fi 6 / 蓝牙 5.4，提供多种显示、摄像头及外设接口，支持 Android、Debian 和 Buildroot 操作系统。
+模组集成 Wi-Fi 6 / 蓝牙 5.4，提供多种显示、摄像头及外设接口，支持 Android 和 Debian 操作系统。
 
 ## 产品外观
 
@@ -68,7 +68,7 @@ locale: zh
 | 音频                  | 模组集成 AC101B 音频编解码器<br />- 支持 I²S / PCM / SAI 数字音频<br />- 支持麦克风输入<br />- 支持立体声耳机和扬声器输出                      |
 | 外设接口              | UART / I²C / SPI / PWM / GPIO                                                                                                                  |
 | 连接器                | 3 × 100-Pin B2B 接口                                                                                                                           |
-| 操作系统              | Android<br />Debian<br />Buildroot                                                                                                             |
+| 操作系统              | Android<br />Debian                                                                                                                            |
 | 机械尺寸              | 55 mm × 40 mm                                                                                                                                  |
 
 ## 接口说明
