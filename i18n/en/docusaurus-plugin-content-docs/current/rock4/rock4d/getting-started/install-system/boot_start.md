@@ -13,11 +13,11 @@ The core task of the SPI boot firmware is to **initialize critical hardware**, s
 - **Storage Controllers**: Enables the system to access storage devices like Micro SD cards, UFS modules, or M.2 NVMe SSDs.
 - **GPIO (General-Purpose Input/Output) Pins**: Configures pin functions for connecting various peripherals.
 
-After completing these initializations, the SPI boot firmware loads the operating system kernel from eMMC / SD card / NVMe SSD / USB drive. This SPI boot firmware is typically stored in a special storage chip on the motherboard called **SPI Nor Flash**, which is similar to the chip on a PC motherboard that stores the BIOS/UEFI.
+After completing these initializations, the SPI boot firmware loads the operating system kernel from a microSD card, NVMe SSD, or USB drive. This SPI boot firmware is typically stored in a special storage chip on the motherboard called **SPI Nor Flash**, which is similar to the chip on a PC motherboard that stores the BIOS/UEFI.
 
 ## When Do You Need to Flash SPI Boot Firmware?
 
-The Radxa ROCK 4D comes pre-installed with compatible SPI boot firmware. **If your device is working normally or you haven't performed any operations to erase the SPI Nor Flash, you typically don't need to perform this step.**
+ROCK 4D models with onboard SPI Flash come with compatible SPI boot firmware pre-installed. **If your device is working normally or you haven't performed any operations to erase the SPI Nor Flash, you typically don't need to perform this step.**
 
 You only need to reflash the SPI boot firmware in the following situations:
 
