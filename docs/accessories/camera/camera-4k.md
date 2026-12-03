@@ -60,3 +60,9 @@ Radxa Camera 4K 是一款适用于 Radxa 产品的高分辨率相机模块，采
 | 21     | GND     | 22     | NC    | 23     | NC    | 24     | SCL     |
 | 25     | SDA     | 26     | NC    | 27     | RESET | 28     | VCC3.3V |
 | 29     | VCC3.3V | 30     | VCC5V | 31     | VCC5V |        |         |
+
+以下参数适用于摄像头模组侧的 FPC 接口。
+
+- MCLK（20 脚）、SCL（24 脚）、SDA（25 脚）和 RESET（27 脚）的逻辑电平为 1.8 V。
+- MCLK（20 脚）的默认频率为 37.125 MHz。
+- RESET（27 脚）为高电平有效。

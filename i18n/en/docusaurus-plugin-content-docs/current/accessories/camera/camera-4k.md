@@ -60,3 +60,9 @@ Radxa Camera 4K is an high resolution camera module for Radxa products powered b
 | 21      | GND        | 22      | NC         | 23      | NC         | 24      | SCL        |
 | 25      | SDA        | 26      | NC         | 27      | RESET      | 28      | VCC3.3V    |
 | 29      | VCC3.3V    | 30      | VCC5V      | 31      | VCC5V      |         |            |
+
+These specifications apply to the FPC connector on the camera module.
+
+- MCLK (pin 20), SCL (pin 24), SDA (pin 25), and RESET (pin 27) use 1.8 V logic levels.
+- The default MCLK (pin 20) frequency is 37.125 MHz.
+- RESET (pin 27) is active high.
