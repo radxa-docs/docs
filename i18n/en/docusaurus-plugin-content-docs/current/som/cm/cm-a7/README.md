@@ -12,7 +12,7 @@ locale: en
 
 The Radxa CM-A7 is a system on module (SoM) based on the Allwinner A733, compatible with the Raspberry Pi CM5 IO Board. It features an octa-core CPU, a 3 TOPS NPU, and up to 16 GB of LPDDR5 memory for embedded development, multimedia processing, and edge AI applications.
 
-The module integrates Wi-Fi 6 and Bluetooth 5.4, provides display, camera, and peripheral interfaces, and supports Android, Debian, and Buildroot.
+The module integrates Wi-Fi 6 and Bluetooth 5.4, provides display, camera, and peripheral interfaces, and supports Android and Debian.
 
 ## Product Appearance
 
@@ -68,7 +68,7 @@ A development kit consisting of the Radxa CM-A7 and the Raspberry Pi CM5 IO Boar
 | Audio                 | Integrated AC101B audio codec<br />- Supports I²S / PCM / SAI digital audio<br />- Supports microphone input<br />- Supports stereo headphone and speaker output   |
 | Peripheral Interfaces | UART / I²C / SPI / PWM / GPIO                                                                                                                                      |
 | Connectors            | 3 × 100-Pin B2B Connectors                                                                                                                                         |
-| Operating Systems     | Android<br />Debian<br />Buildroot                                                                                                                                 |
+| Operating Systems     | Android<br />Debian                                                                                                                                                |
 | Dimensions            | 55 mm × 40 mm                                                                                                                                                      |
 
 ## Interfaces
