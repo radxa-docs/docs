@@ -20,6 +20,10 @@ Radxa recommends [Radxa Power PD30W](../../accessories/pd-30w).
 
 ### Internet connection
 
+The Radxa ZERO 3W connects to the network using onboard Wi-Fi.
+
+The Radxa ZERO 3E uses its RJ45 Ethernet port for network access and has no onboard Wi-Fi.
+
 ## FAQ
 
 ## Precautions

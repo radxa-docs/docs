@@ -28,9 +28,9 @@ HDMI接口的显示器，Zero 3W/3E 最高支持 1920 x 1080 分辨率。
 
 ### 网络连接
 
-ROCK 3W 有板载WI-FI模块，可以通过WI-FI 接入网络
+Radxa ZERO 3W 可以通过板载 Wi-Fi 接入网络。
 
-ROCK 3E 没有板载WI-FI模块，有以太网口，可以通过以太网接入网络
+Radxa ZERO 3E 没有板载 Wi-Fi，使用 RJ45 以太网口接入网络。
 
 ### Type-C Hub
 

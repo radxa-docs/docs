@@ -28,9 +28,9 @@ With a display with an HDMI interface, Radxa ZERO 3 can support resolutions up t
 
 ### Internet
 
-ROCK 3W has an onboard Wi-Fi module and can access the network via Wi-Fi.
+The Radxa ZERO 3W connects to the network using onboard Wi-Fi.
 
-ROCK 3E does not have an onboard Wi-Fi module, but has an Ethernet port that can be connected to the network via Ethernet.
+The Radxa ZERO 3E uses its RJ45 Ethernet port for network access and has no onboard Wi-Fi. You can connect a monitor to the Micro HDMI port while using Ethernet.
 
 ### Type-C Hub
 
