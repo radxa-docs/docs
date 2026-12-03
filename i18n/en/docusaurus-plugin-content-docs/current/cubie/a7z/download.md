@@ -13,14 +13,14 @@ We strongly recommend that new users download the official Radxa OS GPT image an
 
 - GPT System Image (Recommended for Beginners):
 
-  - Compatible with microSD cards or NVMe SSDs
+  - Compatible with microSD cards and onboard UFS on UFS-equipped models
   - Uses the user-friendly Balena Etcher graphical tool
   - Supports `dd` command line flashing
   - Radxa's recommended image type with best compatibility
 
 - FEL System Image:
   - For flashing via FEL mode and Phoenix tools
-  - Primarily used for onboard eMMC storage installation
+  - Used to install to onboard UFS on UFS-equipped models
   - Suitable for device recovery and mass production
   - Requires some technical knowledge
 
@@ -38,11 +38,14 @@ Suitable for all A733 SoC products, such as Cubie A7Z, Cubie A7A, etc. Beta vers
 
 :::
 
-Currently supports booting from microSD cards, eMMC modules, and UFS modules. NVMe/SSD boot requires flashing the SPI Nor Flash firmware.
+Cubie A7Z supports booting from a microSD card or onboard UFS on UFS-equipped models.
 
-- [Radxa Cubie A7Z Debian 11 KDE R6 (Latest)](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r6/radxa-a733_bullseye_kde_r6.output_512.img.xz) (SD / eMMC)
+- [Debian 13 (Trixie) KDE R9](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r9/radxa-a733_trixie_kde_r9.output_512.img.xz) (microSD card)
+- [Debian 13 (Trixie) KDE R9](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r9/radxa-a733_trixie_kde_r9.output_4096.img.xz) (onboard UFS (UFS-equipped models only))
 
-- [Radxa Cubie A7Z Debian 11 KDE R6 (Latest)](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r6/radxa-a733_bullseye_kde_r6.output_4096.img.xz) (UFS)
+- [Radxa Cubie A7Z Debian 11 KDE R6](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r6/radxa-a733_bullseye_kde_r6.output_512.img.xz) (microSD card)
+
+- [Radxa Cubie A7Z Debian 11 KDE R6](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r6/radxa-a733_bullseye_kde_r6.output_4096.img.xz) (onboard UFS (UFS-equipped models only))
 
 :::tip Cubie A7Z Legacy Images
 
@@ -54,7 +57,7 @@ This page contains legacy system images for Cubie A7Z and is no longer updated.
 
 ### Android
 
-Compatible with microSD cards / UFS modules.
+Compatible with microSD cards and onboard UFS on UFS-equipped models.
 
 #### FEL System Image
 

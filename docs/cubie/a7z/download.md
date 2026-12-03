@@ -13,14 +13,14 @@ sidebar_position: 150
 
 - GPT 系统镜像（推荐新手）：
 
-  - 适用于 microSD 卡或 NVMe SSD
+  - 适用于 microSD 卡或板载 UFS（仅限配备 UFS 的型号）
   - 使用 Balena Etcher 图形化工具，操作简单
   - 支持 `dd` 命令行烧录
   - 瑞莎推荐的镜像类型，兼容性最佳
 
 - FEL 系统镜像：
   - 通过 FEL 模式和 Phoenix 工具进行烧录
-  - 主要用于板载 eMMC 存储安装
+  - 用于安装系统到板载 UFS（仅限配备 UFS 的型号）
   - 适用于设备修复和批量生产
   - 需要一定技术基础
 
@@ -38,11 +38,14 @@ sidebar_position: 150
 
 :::
 
-目前支持 microSD 卡/ eMMC 模块 / UFS 模块启动系统，NVMe/SSD 启动需要刷写 SPI Nor Flash 固件
+Cubie A7Z 支持从 microSD 卡或板载 UFS（仅限配备 UFS 的型号）启动系统。
 
-- [Radxa Cubie A7Z Debian 11 KDE R6（最新）](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r6/radxa-a733_bullseye_kde_r6.output_512.img.xz) （SD / eMMC）
+- [Debian 13（Trixie）KDE R9](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r9/radxa-a733_trixie_kde_r9.output_512.img.xz)（microSD 卡）
+- [Debian 13（Trixie）KDE R9](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r9/radxa-a733_trixie_kde_r9.output_4096.img.xz)（板载 UFS（仅限配备 UFS 的型号））
 
-- [Radxa Cubie A7Z Debian 11 KDE R6（最新）](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r6/radxa-a733_bullseye_kde_r6.output_4096.img.xz) （UFS）
+- [Radxa Cubie A7Z Debian 11 KDE R6](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r6/radxa-a733_bullseye_kde_r6.output_512.img.xz)（microSD 卡）
+
+- [Radxa Cubie A7Z Debian 11 KDE R6](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r6/radxa-a733_bullseye_kde_r6.output_4096.img.xz)（板载 UFS（仅限配备 UFS 的型号））
 
 :::tip Cubie A7Z 旧版镜像
 
@@ -54,7 +57,7 @@ sidebar_position: 150
 
 ### Android
 
-适用于 microSD 卡 / UFS 模块。
+适用于 microSD 卡或板载 UFS（仅限配备 UFS 的型号）。
 
 #### FEL 系统镜像
 
