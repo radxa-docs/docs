@@ -13,14 +13,14 @@ sidebar_position: 8
 
 - GPT 系统镜像（推荐新手）：
 
-  - 适用于 microSD 卡或 NVMe SSD
+  - 适用于 microSD 卡或板载 eMMC（仅限配备 eMMC 的型号）
   - 使用 Balena Etcher 图形化工具，操作简单
   - 支持 `dd` 命令行烧录
   - 瑞莎推荐的镜像类型，兼容性最佳
 
 - FEL 系统镜像：
   - 通过 FEL 模式和 Phoenix 工具进行烧录
-  - 主要用于板载 eMMC 存储安装
+  - 主要用于安装系统到板载 eMMC（仅限配备 eMMC 的型号）
   - 适用于设备修复和批量生产
   - 需要一定技术基础
 
@@ -38,6 +38,8 @@ sidebar_position: 8
 
 :::
 
+- [Debian 13（Trixie）KDE R9](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r9/radxa-a733_trixie_kde_r9.output_512.img.xz)（microSD 卡或板载 eMMC（仅限配备 eMMC 的型号））
+
 - Radxa OS Lite
 
 :::tip
@@ -48,11 +50,11 @@ Radxa OS Lite 系统镜像不包含图形桌面环境。
 
 :::
 
-[radxa-a733-bullseye-cli-r6（最新）](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r6/radxa-a733_bullseye_cli_r6.output_512.img.xz)：支持 microSD 卡和板载 eMMC 启动系统。
+[radxa-a733-bullseye-cli-r6](https://github.com/radxa-build/radxa-a733/releases/download/rsdk-r6/radxa-a733_bullseye_cli_r6.output_512.img.xz)：支持从 microSD 卡或板载 eMMC（仅限配备 eMMC 的型号）启动系统。
 
 :::tip 内置 OpenClaw 环境镜像
 
-`radxa_cubie_a733_trixie_cli_beta_v2` 镜像支持 microSD 卡和板载 eMMC 启动系统，内置 OpenClaw 环境，用户只需 [配置 OpenClaw](./app-dev/openclaw.md#配置-openclaw) 即可开始使用。
+`radxa_cubie_a733_trixie_cli_beta_v2` 镜像内置 OpenClaw 环境，支持从 microSD 卡或板载 eMMC（仅限配备 eMMC 的型号）启动系统，用户只需 [配置 OpenClaw](./app-dev/openclaw.md#配置-openclaw) 即可开始使用。
 
 - [瑞莎官网下载](https://dl.radxa.com/cubie/a7s/images/radxa_cubie_a733_trixie_cli_beta_v2.gpt.zip)
 - [百度网盘](https://pan.baidu.com/s/1m3ucJAHB9fCuoTzwpNMKLw?pwd=1234)（提取码：1234）
