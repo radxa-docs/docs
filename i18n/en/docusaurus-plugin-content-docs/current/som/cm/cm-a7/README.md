@@ -81,11 +81,11 @@ A development kit consisting of the Radxa CM-A7 and the Raspberry Pi CM5 IO Boar
   <img src="/en/img/cm-a7/cm-a7-interface.webp" alt="Radxa CM-A7 front and rear component and interface labels" style={{width: '100%', maxWidth: '1200px'}} />
 </div>
 
-| No. | Name                                   | No. | Name              | No. | Name                       |
-| --- | -------------------------------------- | --- | ----------------- | --- | -------------------------- |
-| 1   | LPDDR5 Memory                          | 4   | Audio Codec       | 7   | Gigabit Ethernet PHY       |
-| 2   | Allwinner A733 SoC                     | 5   | Antenna Connector | 8   | 3 × 100-Pin B2B Connectors |
-| 3   | Onboard Wi-Fi 6 / Bluetooth 5.4 module | 6   | SPI NOR Flash     | 9   | Optional onboard eMMC 5.1  |
+| No. | Name                                   | No. | Name                       | No. | Name                       |
+| --- | -------------------------------------- | --- | -------------------------- | --- | -------------------------- |
+| 1   | LPDDR5 Memory                          | 4   | Audio Codec                | 7   | Gigabit Ethernet PHY       |
+| 2   | Allwinner A733 SoC                     | 5   | Antenna Connector          | 8   | 3 × 100-Pin B2B Connectors |
+| 3   | Onboard Wi-Fi 6 / Bluetooth 5.4 module | 6   | SPI NOR Flash (Not fitted) | 9   | Optional onboard eMMC 5.1  |
 
 </TabItem>
 
