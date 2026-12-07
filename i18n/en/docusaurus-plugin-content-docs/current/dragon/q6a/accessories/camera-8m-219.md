@@ -2,112 +2,36 @@
 sidebar_position: 1
 ---
 
-import Camera8M219 from '../../../common/accessories/\_camera-8m-219.mdx';
+import CameraHardware from "./\_camera-hardware.mdx";
+import CameraUbuntu2404 from "./\_camera-ubuntu-2404.mdx";
+import CameraUbuntu2604 from "./\_camera-ubuntu-2604.mdx";
 
 # Radxa Camera 8M 219
 
-<Camera8M219 product='Radxa Dragon Q6A' interface='15-pin 1.0 mm pitch SMD Horizontal FPC connector' connect='Flip type, bottom contact' pins='15-Pin' pitch='1.0mm pitch' orientation='opposite sides' board='dragon-q6a' />
+<CameraHardware
+  name="Radxa Camera 8M 219"
+  interface="15-pin 1.0 mm pitch SMD Horizontal FPC connector"
+  pins="15-Pin"
+  pitch="1.0mm pitch"
+  orientation="opposite sides"
+  port="CAM2 / CAM3"
+  productUrl="https://radxa.com/products/accessories/camera-8m-219"
+  productImage="/en/img/common/accessories/camera-8m-219-view.webp"
+  connectionImage="/en/img/common/accessories/camera-8m-219-dragon-q6a.webp"
+/>
 
-## Using the camera
+## Software enablement
 
-Use GStreamer or the libcamera qcam tool to preview or record the camera image. Run the following preview commands in the system desktop terminal.
+Follow the instructions for the Radxa OS image installed on your Dragon Q6A.
 
-### System update
+<Tabs queryString="camera-os">
+<TabItem value="ubuntu-24.04" label="Ubuntu 24.04 (Software ISP)" default>
 
-Go to `Rsetup -> System -> System Update` to update the system.
+<CameraUbuntu2404 overlay="Enable Radxa Camera 8M 219" />
 
-### Using GStreamer
+### Troubleshooting
 
-#### Install dependencies
-
-<NewCodeBlock tip='radxa@dragon-q6a$' type="device">
-
-```bash
-sudo apt install -y \
-    gstreamer1.0-tools \
-    gstreamer1.0-plugins-base \
-    gstreamer1.0-plugins-good \
-    gstreamer1.0-plugins-bad
-```
-
-</NewCodeBlock>
-
-#### Preview the camera
-
-<NewCodeBlock tip='radxa@dragon-q6a$' type="device">
-
-```bash
-gst-launch-1.0 libcamerasrc ! video/x-raw,width=1920,height=1080,framerate=30/1 ! queue ! videoconvert ! queue ! autovideosink
-```
-
-</NewCodeBlock>
-
-#### Record video
-
-Software encoding (x264enc) - 1080p:
-
-<NewCodeBlock tip='radxa@dragon-q6a$' type="device">
-
-```bash
-gst-launch-1.0 -e libcamerasrc \
-    ! videoconvert ! video/x-raw,format=I420,width=1920,height=1080,framerate=30/1 \
-    ! x264enc bitrate=8000 speed-preset=fast \
-    ! mp4mux ! filesink location=/tmp/camera-x264.mp4
-```
-
-</NewCodeBlock>
-
-Hardware encoding H264 (Venus) - 1080p:
-
-<NewCodeBlock tip='radxa@dragon-q6a$' type="device">
-
-```bash
-gst-launch-1.0 -e libcamerasrc \
-    ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 \
-    ! v4l2h264enc ! h264parse ! mp4mux \
-    ! filesink location=/tmp/camera-h264.mp4
-```
-
-</NewCodeBlock>
-
-Hardware encoding H265 (Venus) - 1080p:
-
-<NewCodeBlock tip='radxa@dragon-q6a$' type="device">
-
-```bash
-gst-launch-1.0 -e libcamerasrc \
-    ! videoconvert ! video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1 \
-    ! v4l2h265enc ! h265parse ! mp4mux \
-    ! filesink location=/tmp/camera-h265.mp4
-```
-
-</NewCodeBlock>
-
-### Using libcamera
-
-#### Install dependencies
-
-<NewCodeBlock tip='radxa@dragon-q6a$' type="device">
-
-```bash
-sudo apt install -y libcamera-tools gstreamer1.0-libcamera libcamera-ipa
-```
-
-</NewCodeBlock>
-
-#### Preview the camera
-
-<NewCodeBlock tip='radxa@dragon-q6a$' type="device">
-
-```bash
-qcam --stream pixelformat=YUYV,width=1920,height=1080
-```
-
-</NewCodeBlock>
-
-## Troubleshooting
-
-### Check if the camera is recognized
+#### Check if the camera is recognized
 
 Use the following command to check if the camera is recognized by the system:
 
@@ -119,7 +43,7 @@ sudo dmesg | grep imx
 
 </NewCodeBlock>
 
-If the terminal outputs the following information, the camera is recognized properly:
+The following is an example driver log. Run the preview command above to verify video capture.
 
 ```text
 [    5.949209] imx219 18-0010: supply VANA not found, using dummy regulator
@@ -136,3 +60,11 @@ If the terminal outputs the following information, the camera is not recognized 
 [    5.958515] imx219 18-0010: Error reading reg 0x0000: -6
 [    5.958522] imx219 18-0010: error -ENXIO: failed to read chip id 219
 ```
+
+</TabItem>
+<TabItem value="ubuntu-26.04" label="Ubuntu 26.04 (Hardware ISP)">
+
+<CameraUbuntu2604 />
+
+</TabItem>
+</Tabs>
