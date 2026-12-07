@@ -27,6 +27,8 @@ Prepare the following hardware before use:
 - Input devices: keyboard and mouse (for GUI operation)
 - Debug tool (optional): USB-to-serial cable (for serial login)
 
+The Dragon Q8B V1.3 cannot draw Power over Ethernet (PoE) through either Ethernet port. When connecting to a PoE switch, power the board through its dedicated USB Type-C power input.
+
 :::tip Recommended Accessories
 
 - [Radxa PD 65W Power Adapter (recommended)](https://radxa.com/products/accessories/power-pd-65w)

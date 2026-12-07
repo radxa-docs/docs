@@ -27,6 +27,8 @@ sidebar_position: 1
 - 输入设备：键盘和鼠标（用于图形界面操作）
 - 调试工具（可选）：USB 串口数据线（用于串口登录）
 
+Dragon Q8B V1.3 的两个网口均不支持 PoE 供电。连接 PoE 交换机时，仍需通过主板的专用 USB Type-C 供电接口为主板供电。
+
 :::tip 推荐配件
 
 - [瑞莎 PD 65W 电源适配器(推荐使用)](https://radxa.com/products/accessories/power-pd-65w)
