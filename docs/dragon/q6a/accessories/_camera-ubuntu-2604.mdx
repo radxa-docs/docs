@@ -1,0 +1,101 @@
+本流程使用 Radxa OS Ubuntu 26.04 r8 镜像及 BIOS 260916。参阅 [Dragon Q6A 资源汇总下载](../download.md)。
+
+### 使能硬件 ISP
+
+1. 在终端运行 `rsetup`，进入 `Overlays` → `Manage overlays`。
+2. 选择 `Enable CAM1 + CAM2 + CAM3 on Qualcomm CAMX hardware ISP`。按 `Space` 勾选，再按 `Enter` 保存。
+3. 重启系统。
+
+如果列表中没有该选项，请在 Ubuntu 26.04 镜像上通过 Rsetup 的 `System` → `System Update` 更新系统，重启后再检查 overlay 列表。
+
+### 安装软件包
+
+在终端安装 CAMX 摄像头组件和 GStreamer 插件。
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+sudo apt update
+sudo apt install camx-kodiak camxlib-kodiak chicdk-kodiak \
+    camx-protobuf-kodiak camx-abseil-kodiak camx-kodiak-ppa-config \
+    camx-dkms qcom-camera-server libqmmf-client libqmmf-common \
+    libqmmf-server-lib gstreamer1.0-plugins-qcom-camsrc gstreamer1.0-plugins-qcom-base \
+    libqcci1 libqcsi1 libqencdec1 libqmi-common1 qcom-sensors-binaries qcom-sensing-hub \
+    chicdk-kodiak-imx219 chicdk-kodiak-imx415 chicdk-kodiak-imx577 \
+    gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly
+```
+
+</NewCodeBlock>
+
+### 预览摄像头
+
+在 GNOME 桌面终端中运行以下 1080p30 示例。连接多个摄像头时，可调整 `camera` 索引来选择要预览的摄像头。
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+gst-launch-1.0 -e -v qticamsrc camera=0 name=cam \
+  cam.video_0 ! 'video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1' \
+  ! queue \
+  ! fpsdisplaysink video-sink=waylandsink text-overlay=false sync=false
+```
+
+</NewCodeBlock>
+
+### 录制视频
+
+以下示例以 1080p30 录制 MP4 文件。按 `Ctrl+C` 结束录制并保存文件。
+
+#### H.264 软件编码（x264enc）
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+gst-launch-1.0 -e qticamsrc camera=0 name=cam \
+  cam.video_0 ! 'video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1' \
+  ! queue \
+  ! videoconvert ! 'video/x-raw,format=I420' \
+  ! x264enc tune=zerolatency speed-preset=ultrafast bitrate=8000 key-int-max=30 \
+  ! h264parse ! mp4mux ! filesink location=/tmp/camera-x264.mp4
+```
+
+</NewCodeBlock>
+
+#### H.264 硬件编码（Venus）
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+gst-launch-1.0 -e qticamsrc camera=0 name=cam \
+  cam.video_0 ! 'video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1' \
+  ! queue \
+  ! v4l2h264enc ! h264parse ! mp4mux ! filesink location=/tmp/camera-h264.mp4
+```
+
+</NewCodeBlock>
+
+#### H.265 硬件编码（Venus）
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+gst-launch-1.0 -e qticamsrc camera=0 name=cam \
+  cam.video_0 ! 'video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1' \
+  ! queue \
+  ! v4l2h265enc ! h265parse ! mp4mux ! filesink location=/tmp/camera-h265.mp4
+```
+
+</NewCodeBlock>
+
+### 查看系统版本
+
+可用以下命令核对内核软件包、overlay 和固件版本。测试使用的版本为内核软件包 `7.0.11-10`、`radxa-overlays-dkms` `0.2.38` 和 `radxa-firmware` `0.2.44`。
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+dpkg-query -W linux-image-radxa-dragon-midstream radxa-overlays-dkms radxa-firmware
+```
+
+</NewCodeBlock>

@@ -1,0 +1,101 @@
+This procedure uses the Radxa OS Ubuntu 26.04 r8 image with BIOS 260916. See the [Dragon Q6A downloads](../download.md).
+
+### Enable the hardware ISP
+
+1. Run `rsetup` in a terminal and open `Overlays` → `Manage overlays`.
+2. Select `Enable CAM1 + CAM2 + CAM3 on Qualcomm CAMX hardware ISP`. Press `Space` to enable the overlay and `Enter` to save it.
+3. Restart the system.
+
+If the overlay is missing, run `System` → `System Update` in Rsetup on the Ubuntu 26.04 image, restart, and check the overlay list again.
+
+### Install packages
+
+Install the CAMX camera components and GStreamer plugins in a terminal.
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+sudo apt update
+sudo apt install camx-kodiak camxlib-kodiak chicdk-kodiak \
+    camx-protobuf-kodiak camx-abseil-kodiak camx-kodiak-ppa-config \
+    camx-dkms qcom-camera-server libqmmf-client libqmmf-common \
+    libqmmf-server-lib gstreamer1.0-plugins-qcom-camsrc gstreamer1.0-plugins-qcom-base \
+    libqcci1 libqcsi1 libqencdec1 libqmi-common1 qcom-sensors-binaries qcom-sensing-hub \
+    chicdk-kodiak-imx219 chicdk-kodiak-imx415 chicdk-kodiak-imx577 \
+    gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly
+```
+
+</NewCodeBlock>
+
+### Preview the camera
+
+Run this 1080p30 example in a GNOME desktop terminal. If multiple cameras are connected, change the `camera` index to select which camera to preview.
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+gst-launch-1.0 -e -v qticamsrc camera=0 name=cam \
+  cam.video_0 ! 'video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1' \
+  ! queue \
+  ! fpsdisplaysink video-sink=waylandsink text-overlay=false sync=false
+```
+
+</NewCodeBlock>
+
+### Record video
+
+These examples record a 1080p30 MP4 file. Press `Ctrl+C` to stop recording and save the file.
+
+#### H.264 software encoding (x264enc)
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+gst-launch-1.0 -e qticamsrc camera=0 name=cam \
+  cam.video_0 ! 'video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1' \
+  ! queue \
+  ! videoconvert ! 'video/x-raw,format=I420' \
+  ! x264enc tune=zerolatency speed-preset=ultrafast bitrate=8000 key-int-max=30 \
+  ! h264parse ! mp4mux ! filesink location=/tmp/camera-x264.mp4
+```
+
+</NewCodeBlock>
+
+#### H.264 hardware encoding (Venus)
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+gst-launch-1.0 -e qticamsrc camera=0 name=cam \
+  cam.video_0 ! 'video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1' \
+  ! queue \
+  ! v4l2h264enc ! h264parse ! mp4mux ! filesink location=/tmp/camera-h264.mp4
+```
+
+</NewCodeBlock>
+
+#### H.265 hardware encoding (Venus)
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+gst-launch-1.0 -e qticamsrc camera=0 name=cam \
+  cam.video_0 ! 'video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1' \
+  ! queue \
+  ! v4l2h265enc ! h265parse ! mp4mux ! filesink location=/tmp/camera-h265.mp4
+```
+
+</NewCodeBlock>
+
+### Check system versions
+
+Use the following commands to check the kernel package, overlay package, and firmware versions. The tested versions are kernel package `7.0.11-10`, `radxa-overlays-dkms` `0.2.38`, and `radxa-firmware` `0.2.44`.
+
+<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
+
+```bash
+dpkg-query -W linux-image-radxa-dragon-midstream radxa-overlays-dkms radxa-firmware
+```
+
+</NewCodeBlock>
