@@ -1,7 +1,5 @@
 import { Image } from "@site/src/utils/docs";
 
-The onboard MIPI CSI interface on the Radxa Dragon Q6A connects to the {props.productUrl ? <a href={props.productUrl}>{props.name}</a> : props.name} for image capture.
-
 <div style={{ textAlign: "center" }}>
   <img
     src={props.productImage}
@@ -42,4 +40,4 @@ Insert the {props.pins} metal contacts of the FPC cable into the camera connecto
 
 :::
 
-<Image src={props.connectionImage} width="1200" />
+<Image src={props.connectionImage} alt={props.name} width="1200" />

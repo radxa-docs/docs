@@ -8,6 +8,8 @@ import CameraUbuntu2604 from "./\_camera-ubuntu-2604.mdx";
 
 # 瑞莎 12M 577 摄像头
 
+瑞莎 Dragon Q6A 的板载 MIPI CSI 接口可连接瑞莎 12M 577 摄像头，用于采集图像。
+
 <CameraHardware
   name="瑞莎 12M 577 摄像头"
   interface="31-Pin 0.3 mm 间距 SMD 卧式 FPC 接口"

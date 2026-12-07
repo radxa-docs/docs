@@ -8,6 +8,8 @@ import CameraUbuntu2604 from "./\_camera-ubuntu-2604.mdx";
 
 # 瑞莎 8M 219 摄像头
 
+瑞莎 Dragon Q6A 的板载 MIPI CSI 接口可连接[瑞莎 8M 219 摄像头](https://radxa.com/products/accessories/camera-8m-219)，用于采集图像。
+
 <CameraHardware
   name="瑞莎 8M 219 摄像头"
   interface="15-Pin 1.0 mm 间距 SMD 卧式 FPC 接口"
@@ -15,7 +17,6 @@ import CameraUbuntu2604 from "./\_camera-ubuntu-2604.mdx";
   pitch="1.0mm 间距"
   orientation="异面"
   port="CAM2 / CAM3"
-  productUrl="https://radxa.com/products/accessories/camera-8m-219"
   productImage="/img/common/accessories/camera-8m-219-view.webp"
   connectionImage="/img/common/accessories/camera-8m-219-dragon-q6a.webp"
 />

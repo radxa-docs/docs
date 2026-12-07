@@ -8,6 +8,8 @@ import CameraUbuntu2604 from "./\_camera-ubuntu-2604.mdx";
 
 # Radxa Camera 12M 577
 
+The onboard MIPI CSI interface on the Radxa Dragon Q6A connects to the Radxa Camera 12M 577 for image capture.
+
 <CameraHardware
   name="Radxa Camera 12M 577"
   interface="31-pin 0.3 mm pitch SMD Horizontal FPC connector"

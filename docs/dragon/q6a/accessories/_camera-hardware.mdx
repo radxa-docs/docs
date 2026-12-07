@@ -1,7 +1,5 @@
 import { Image } from "@site/src/utils/docs";
 
-瑞莎 Dragon Q6A 的板载 MIPI CSI 接口可连接{props.productUrl ? <a href={props.productUrl}>{props.name}</a> : props.name}，用于采集图像。
-
 <div style={{ textAlign: "center" }}>
   <img
     src={props.productImage}
@@ -38,4 +36,4 @@ import { Image } from "@site/src/utils/docs";
 
 :::
 
-<Image src={props.connectionImage} width="1200" />
+<Image src={props.connectionImage} alt={props.name} width="1200" />

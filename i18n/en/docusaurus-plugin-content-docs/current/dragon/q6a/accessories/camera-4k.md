@@ -8,6 +8,8 @@ import CameraUbuntu2604 from "./\_camera-ubuntu-2604.mdx";
 
 # Radxa Camera 4K
 
+The onboard MIPI CSI interface on the Radxa Dragon Q6A connects to the [Radxa Camera 4K](https://radxa.com/products/accessories/camera4k) for image capture.
+
 <CameraHardware
   name="Radxa Camera 4K"
   interface="31-pin 0.3 mm pitch SMD Horizontal FPC connector"
@@ -15,7 +17,6 @@ import CameraUbuntu2604 from "./\_camera-ubuntu-2604.mdx";
   pitch="0.3mm pitch"
   orientation="opposite side"
   port="CAM1"
-  productUrl="https://radxa.com/products/accessories/camera4k"
   productImage="/en/img/common/accessories/camera-4k-view.webp"
   connectionImage="/en/img/common/accessories/camera-4k-dragon-q6a.webp"
 />

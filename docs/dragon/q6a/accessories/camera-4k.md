@@ -8,6 +8,8 @@ import CameraUbuntu2604 from "./\_camera-ubuntu-2604.mdx";
 
 # 瑞莎 4K 摄像头
 
+瑞莎 Dragon Q6A 的板载 MIPI CSI 接口可连接[瑞莎 4K 摄像头](https://radxa.com/products/accessories/camera4k)，用于采集图像。
+
 <CameraHardware
   name="瑞莎 4K 摄像头"
   interface="31-Pin 0.3 mm 间距 SMD 卧式 FPC 接口"
@@ -15,7 +17,6 @@ import CameraUbuntu2604 from "./\_camera-ubuntu-2604.mdx";
   pitch="0.3mm 间距"
   orientation="异面"
   port="CAM1"
-  productUrl="https://radxa.com/products/accessories/camera4k"
   productImage="/img/common/accessories/camera-4k-view.webp"
   connectionImage="/img/common/accessories/camera-4k-dragon-q6a.webp"
 />
