@@ -6,6 +6,8 @@ import Camera13M214 from '../../../common/accessories/\_camera-13m-214.mdx';
 
 # Radxa Camera 13M 214
 
+This guide uses the Radxa OS Ubuntu 24.04 r2 image with BIOS 260120. See the [Dragon Q6A downloads](../download.md).
+
 <Camera13M214 product='Radxa Dragon Q6A' interface='31-pin 0.3 mm pitch SMD Horizontal FPC connector' connect='Flip type, bottom contact' pins='31-Pin' pitch='0.3mm pitch' orientation='opposite side' board='dragon-q6a' />
 
 ## Using the camera

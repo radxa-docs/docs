@@ -20,3 +20,7 @@ sidebar_position: 99
 | 存储扩展 | eMMC/UFS Module Reader | eMMC/UFS 模块读卡器，支持高速读写                        | [查看详情](https://radxa.com/products/accessories/emmc-ufs-module-reader)  |
 | 存储扩展 | Radxa UFS Module       | 高性能 UFS 存储模块                                      | [查看详情](https://radxa.com/products/accessories/ufs-module)              |
 | PoE 扩展 | 25W PoE+ HAT for X4    | PoE+ 扩展板，支持通过以太网供电（兼容 Dragon Q6A）       | [查看详情](https://radxa.com/products/accessories/25w-poe-plus-hat-for-x4) |
+
+## 第三方摄像头
+
+- [树莓派 V3 摄像头 (IMX708)](./rpi-camera-v3.md)
