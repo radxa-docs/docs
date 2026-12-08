@@ -20,3 +20,7 @@ This page lists the official accessories compatible with Dragon Q6A.
 | Storage  | eMMC USB3 Reader    | USB 3.0 eMMC reader that supports high-speed I/O                         | [Learn more](https://radxa.com/products/accessories/emmc-usb3-reader)        |
 | Storage  | UFS Module          | High-performance UFS storage module                                      | [Learn more](https://radxa.com/products/accessories/ufs-module)              |
 | PoE      | 25W PoE+ HAT for X4 | PoE+ expansion board designed for Radxa X4, supports IEEE 802.3at        | [Learn more](https://radxa.com/products/accessories/25w-poe-plus-hat-for-x4) |
+
+## Third-party cameras
+
+- [RPi Camera V3 (IMX708)](./rpi-camera-v3.md)
