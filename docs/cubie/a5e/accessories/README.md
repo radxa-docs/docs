@@ -16,3 +16,7 @@ sidebar_position: 99
 | 摄像头 | Camera 4K      | 4K 分辨率摄像头模块，支持通过 MIPI CSI 接口连接          | [查看详情](https://radxa.com/products/accessories/camera4k)       |
 | 摄像头 | Camera 8M 219  | 8MP IMX219 摄像头模块，广泛兼容的摄像头选择              | [查看详情](https://radxa.com/products/accessories/camera-8m-219)  |
 | 摄像头 | Camera 13M 214 | 13MP IMX214 摄像头模块，提供更高分辨率                   | [查看详情](https://radxa.com/products/accessories/camera-13m-214) |
+
+## 第三方模块
+
+- [MCP2515 CAN 模块](../../../accessories/peripherals/mcp2515-can.md)
