@@ -2,6 +2,6 @@
 sidebar_position: 1
 ---
 
-# Heatsink and Case
+# Heatsinks and Cases
 
 <DocCardList />
