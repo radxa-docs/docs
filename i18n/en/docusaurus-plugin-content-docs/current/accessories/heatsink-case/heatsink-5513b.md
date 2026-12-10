@@ -9,7 +9,7 @@ doc_kind: page
 
 The Radxa Heatsink 5513B is an active air cooler designed specifically for Radxa Cubie A7S. Its aluminum alloy fins and PWM-controlled fan provide active cooling for the processor during prolonged operation and high workloads.
 
-![Radxa Heatsink 5513B](/en/img/accessories/heatsink-case/heatsink-5513b/product.webp)
+![Radxa Heatsink 5513B](/img/accessories/heatsink-case/heatsink-5513b/product.webp)
 
 ## Features
 
@@ -42,16 +42,16 @@ This guide demonstrates how to install the 5513B heatsink on Radxa Cubie A7S. Di
 
 Place the thermal pad on the processor and memory of Cubie A7S.
 
-![Apply the thermal pad](/en/img/accessories/heatsink-case/heatsink-5513b/thermal-pad.webp)
+![Apply the thermal pad](/img/accessories/heatsink-case/heatsink-5513b/thermal-pad.webp)
 
 ### Position the 5513B Heatsink
 
 Place the heatsink on the back of Cubie A7S and align its mounting holes with those on the board.
 
-![Align the heatsink with the board](/en/img/accessories/heatsink-case/heatsink-5513b/position.webp)
+![Align the heatsink with the board](/img/accessories/heatsink-case/heatsink-5513b/position.webp)
 
 ### Secure the 5513B Heatsink
 
 Use the standoffs and screws to secure the heatsink and board together.
 
-![Secure the heatsink and board](/en/img/accessories/heatsink-case/heatsink-5513b/fasten.webp)
+![Secure the heatsink and board](/img/accessories/heatsink-case/heatsink-5513b/fasten.webp)
