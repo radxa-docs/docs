@@ -38,9 +38,12 @@ Radxa Camera 4K 是一款适用于 Radxa 产品的高分辨率相机模块，采
 
 - 默认带状电缆长度: 150 mm
 
-## 数据手册
+## 产品规格书
 
 - [Radxa Camera 4K](https://dl.radxa.com/accessories/camera-4k/radxa_camera_4k_product_brief.pdf)
+
+## 传感器数据手册
+
 - [SONY IMX415](https://dl.radxa.com/accessories/camera-4k/IMX415-AAQR-C_Datasheet_E19504.pdf)
 
 ## 物理规格
