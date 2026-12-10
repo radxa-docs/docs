@@ -68,4 +68,4 @@ These specifications apply to the FPC connector on the camera module.
 
 - MCLK (pin 20), SCL (pin 24), SDA (pin 25), and RESET (pin 27) use 1.8 V logic levels.
 - The default MCLK (pin 20) frequency is 37.125 MHz.
-- RESET (pin 27) is active high.
+- RESET (pin 27, RST_N) is active-low. Drive high for normal operation.
