@@ -38,9 +38,12 @@ Radxa Camera 4K is an high resolution camera module for Radxa products powered b
 
 - Default ribbon cable length: 150 mm
 
-## Data sheet
+## Product Brief
 
-- [Radxa Camera 4K](https://dl.radxa.com/accessories/camera-4k/radxa_camera_4k_product_brief_Revision_1.0.pdf)
+- [Radxa Camera 4K](https://dl.radxa.com/accessories/camera-4k/radxa_camera_4k_product_brief.pdf)
+
+## Sensor Datasheet
+
 - [SONY IMX415](https://dl.radxa.com/accessories/camera-4k/IMX415-AAQR-C_Datasheet_E19504.pdf)
 
 ## Physical specifications
