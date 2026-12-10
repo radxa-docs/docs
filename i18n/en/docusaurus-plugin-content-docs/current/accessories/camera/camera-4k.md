@@ -38,12 +38,9 @@ Radxa Camera 4K is an high resolution camera module for Radxa products powered b
 
 - Default ribbon cable length: 150 mm
 
-## Product Brief
+## Data sheet
 
 - [Radxa Camera 4K](https://dl.radxa.com/accessories/camera-4k/radxa_camera_4k_product_brief.pdf)
-
-## Sensor Datasheet
-
 - [SONY IMX415](https://dl.radxa.com/accessories/camera-4k/IMX415-AAQR-C_Datasheet_E19504.pdf)
 
 ## Physical specifications
@@ -53,16 +50,19 @@ Radxa Camera 4K is an high resolution camera module for Radxa products powered b
 
 ## Pin definitions
 
-| Pin | Signal | Pin | Signal | Pin | Signal  |
-| --- | ------ | --- | ------ | --- | ------- |
-| 1   | DGND   | 12  | MDP1   | 23  | PWDN    |
-| 2   | MDN3   | 13  | DGND   | 24  | SCL     |
-| 3   | MDP3   | 14  | MDN0   | 25  | SDA     |
-| 4   | DGND   | 15  | MDP0   | 26  | NC      |
-| 5   | MDN2   | 16  | DGND   | 27  | RESET   |
-| 6   | MDP2   | 17  | MCN    | 28  | VCC3.3V |
-| 7   | DGND   | 18  | MCP    | 29  | VCC3.3V |
-| 8   | NC     | 19  | DGND   | 30  | VCC5V   |
-| 9   | NC     | 20  | MCLK   | 31  | VCC5V   |
-| 10  | DGND   | 21  | DGND   |     |         |
-| 11  | MDN1   | 22  | NC     |     |         |
+| Pin No. | Definition | Pin No. | Definition | Pin No. | Definition | Pin No. | Definition |
+| ------- | ---------- | ------- | ---------- | ------- | ---------- | ------- | ---------- |
+| 1       | GND        | 2       | MDN4       | 3       | MDP4       | 4       | GND        |
+| 5       | MDN3       | 6       | MDP3       | 7       | GND        | 8       | NC         |
+| 9       | NC         | 10      | GND        | 11      | MDN2       | 12      | MDP2       |
+| 13      | GND        | 14      | MDN1       | 15      | MDP1       | 16      | GND        |
+| 17      | MCN        | 18      | MCP        | 19      | GND        | 20      | MCLK       |
+| 21      | GND        | 22      | NC         | 23      | NC         | 24      | SCL        |
+| 25      | SDA        | 26      | NC         | 27      | RESET      | 28      | VCC3.3V    |
+| 29      | VCC3.3V    | 30      | VCC5V      | 31      | VCC5V      |         |            |
+
+These specifications apply to the FPC connector on the camera module.
+
+- MCLK (pin 20), SCL (pin 24), SDA (pin 25), and RESET (pin 27) use 1.8 V logic levels.
+- The default MCLK (pin 20) frequency is 37.125 MHz.
+- RESET (pin 27) is active high.

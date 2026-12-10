@@ -38,12 +38,9 @@ Radxa Camera 4K 是一款适用于 Radxa 产品的高分辨率相机模块，采
 
 - 默认带状电缆长度: 150 mm
 
-## 产品规格书
+## 数据手册
 
 - [Radxa Camera 4K](https://dl.radxa.com/accessories/camera-4k/radxa_camera_4k_product_brief.pdf)
-
-## 传感器数据手册
-
 - [SONY IMX415](https://dl.radxa.com/accessories/camera-4k/IMX415-AAQR-C_Datasheet_E19504.pdf)
 
 ## 物理规格
@@ -53,16 +50,19 @@ Radxa Camera 4K 是一款适用于 Radxa 产品的高分辨率相机模块，采
 
 ## 引脚定义
 
-| 引脚号 | 信号 | 引脚号 | 信号 | 引脚号 | 信号    |
-| ------ | ---- | ------ | ---- | ------ | ------- |
-| 1      | DGND | 12     | MDP1 | 23     | PWDN    |
-| 2      | MDN3 | 13     | DGND | 24     | SCL     |
-| 3      | MDP3 | 14     | MDN0 | 25     | SDA     |
-| 4      | DGND | 15     | MDP0 | 26     | NC      |
-| 5      | MDN2 | 16     | DGND | 27     | RESET   |
-| 6      | MDP2 | 17     | MCN  | 28     | VCC3.3V |
-| 7      | DGND | 18     | MCP  | 29     | VCC3.3V |
-| 8      | NC   | 19     | DGND | 30     | VCC5V   |
-| 9      | NC   | 20     | MCLK | 31     | VCC5V   |
-| 10     | DGND | 21     | DGND |        |         |
-| 11     | MDN1 | 22     | NC   |        |         |
+| 引脚号 | 定义    | 引脚号 | 定义  | 引脚号 | 定义  | 引脚号 | 定义    |
+| ------ | ------- | ------ | ----- | ------ | ----- | ------ | ------- |
+| 1      | GND     | 2      | MDN4  | 3      | MDP4  | 4      | GND     |
+| 5      | MDN3    | 6      | MDP3  | 7      | GND   | 8      | NC      |
+| 9      | NC      | 10     | GND   | 11     | MDN2  | 12     | MDP2    |
+| 13     | GND     | 14     | MDN1  | 15     | MDP1  | 16     | GND     |
+| 17     | MCN     | 18     | MCP   | 19     | GND   | 20     | MCLK    |
+| 21     | GND     | 22     | NC    | 23     | NC    | 24     | SCL     |
+| 25     | SDA     | 26     | NC    | 27     | RESET | 28     | VCC3.3V |
+| 29     | VCC3.3V | 30     | VCC5V | 31     | VCC5V |        |         |
+
+以下参数适用于摄像头模组侧的 FPC 接口。
+
+- MCLK（20 脚）、SCL（24 脚）、SDA（25 脚）和 RESET（27 脚）的逻辑电平为 1.8 V。
+- MCLK（20 脚）的默认频率为 37.125 MHz。
+- RESET（27 脚）为高电平有效。
