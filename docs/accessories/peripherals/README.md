@@ -2,6 +2,6 @@
 sidebar_position: 1
 ---
 
-# 第三方外设配置
+# 第三方模块
 
 <DocCardList />
