@@ -23,16 +23,4 @@ import CameraUbuntu2604 from "./\_camera-ubuntu-2604.mdx";
 
 ## 软件使能
 
-<CameraUbuntu2604>
-
-安装树莓派 V3 摄像头所需的 IMX708 传感器软件包。
-
-<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
-
-```bash
-sudo apt install chicdk-kodiak-imx708
-```
-
-</NewCodeBlock>
-
-</CameraUbuntu2604>
+<CameraUbuntu2604 sensorPackage="chicdk-kodiak-imx708" />
