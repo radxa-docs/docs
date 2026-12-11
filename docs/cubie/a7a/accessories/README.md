@@ -27,3 +27,7 @@ sidebar_position: 99
 ## 3D 打印外壳
 
 - [第三方 3D 打印外壳](./3d-case)：社区设计的 Cubie A7A 专用外壳
+
+## 第三方模块
+
+- [MCP2515 CAN 模块](../../../accessories/peripherals/mcp2515-can.md)
