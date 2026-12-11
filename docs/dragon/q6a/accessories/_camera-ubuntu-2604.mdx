@@ -1,3 +1,5 @@
+import CodeBlock from "@theme/CodeBlock";
+
 本流程使用 Radxa OS Ubuntu 26.04 r8 镜像及 BIOS 260916。参阅 [Dragon Q6A 资源汇总下载](../download.md)。
 
 ### 使能硬件 ISP
@@ -14,21 +16,19 @@
 
 <NewCodeBlock tip="radxa@dragon-q6a$" type="device">
 
-```bash
-sudo apt update
-sudo apt install camx-kodiak camxlib-kodiak chicdk-kodiak \
-    camx-protobuf-kodiak camx-abseil-kodiak camx-kodiak-ppa-config \
-    camx-dkms qcom-camera-server libqmmf-client libqmmf-common \
-    libqmmf-server-lib gstreamer1.0-plugins-qcom-camsrc gstreamer1.0-plugins-qcom-base \
-    libqcci1 libqcsi1 libqencdec1 libqmi-common1 qcom-sensors-binaries qcom-sensing-hub \
-    chicdk-kodiak-imx219 chicdk-kodiak-imx415 chicdk-kodiak-imx577 \
-    gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
-    gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly
-```
+<CodeBlock language="bash">
+  {`sudo apt update
+sudo apt install camx-kodiak camxlib-kodiak chicdk-kodiak \\
+      camx-protobuf-kodiak camx-abseil-kodiak camx-kodiak-ppa-config \\
+      camx-dkms qcom-camera-server libqmmf-client libqmmf-common \\
+      libqmmf-server-lib gstreamer1.0-plugins-qcom-camsrc gstreamer1.0-plugins-qcom-base \\
+      libqcci1 libqcsi1 libqencdec1 libqmi-common1 qcom-sensors-binaries qcom-sensing-hub \\
+      chicdk-kodiak-imx219 chicdk-kodiak-imx415 chicdk-kodiak-imx577${props.sensorPackage ? ` ${props.sensorPackage}` : ""} \\
+      gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good \\
+      gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly`}
+</CodeBlock>
 
 </NewCodeBlock>
-
-{props.children}
 
 ### 预览摄像头
 

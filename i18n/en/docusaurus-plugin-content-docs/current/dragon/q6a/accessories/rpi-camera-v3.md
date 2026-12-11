@@ -23,16 +23,4 @@ The RPi Camera V3 (Raspberry Pi Camera Module 3) uses an IMX708 sensor and conne
 
 ## Software enablement
 
-<CameraUbuntu2604>
-
-Install the IMX708 sensor package for the RPi Camera V3.
-
-<NewCodeBlock tip="radxa@dragon-q6a$" type="device">
-
-```bash
-sudo apt install chicdk-kodiak-imx708
-```
-
-</NewCodeBlock>
-
-</CameraUbuntu2604>
+<CameraUbuntu2604 sensorPackage="chicdk-kodiak-imx708" />
