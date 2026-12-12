@@ -17,3 +17,7 @@ This page lists the official accessories compatible with Cubie A7Z.
 | Camera   | Camera 13M 214       | 13 MP IMX214 camera module for higher resolution                         | [Learn more](https://radxa.com/products/accessories/camera-13m-214)       |
 | Network  | Dual 2.5G Router HAT | Dual 2.5G Ethernet router expansion board                                | [Learn more](https://radxa.com/products/accessories/dual-2-5g-router-hat) |
 | Thermal  | Heatsink 6530B       | Heatsink, 65x30 mm                                                       | [Learn more](https://radxa.com/products/accessories/heatsink-6530b)       |
+
+## Third-Party Modules
+
+- [MCP2515 CAN Module](../../../accessories/peripherals/mcp2515-can.md)
