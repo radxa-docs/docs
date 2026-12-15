@@ -16,3 +16,7 @@ This page lists the official accessories compatible with Cubie A5E.
 | Camera   | Camera 4K      | 4K resolution camera module that connects over MIPI CSI                  | [Learn more](https://radxa.com/products/accessories/camera4k)       |
 | Camera   | Camera 8M 219  | 8 MP IMX219 camera module, a widely compatible option                    | [Learn more](https://radxa.com/products/accessories/camera-8m-219)  |
 | Camera   | Camera 13M 214 | 13 MP IMX214 camera module for higher resolution                         | [Learn more](https://radxa.com/products/accessories/camera-13m-214) |
+
+## Third-Party Modules
+
+- [MCP2515 CAN Module](../../../accessories/peripherals/mcp2515-can.md)
