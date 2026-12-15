@@ -11,3 +11,7 @@ sidebar_position: 7
 :::
 
 <DocCardList />
+
+## 第三方模块
+
+- [MCP2515 CAN 模块](../../../accessories/peripherals/mcp2515-can.md)
