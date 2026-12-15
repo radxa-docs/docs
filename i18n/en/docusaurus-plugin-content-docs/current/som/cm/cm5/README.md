@@ -6,7 +6,7 @@ sidebar_position: 4
 
 ## Product Description
 
-The Radxa CM5 is a System on Module (SoM) based on a the Rockchip RK3588S System onChip (SoC). The Radxa CM5 integrates the Central Process Unit (CPU), Graphics ProcessingUnit (GPU), Neural Processing Unit (NPU), Power Management Unit (PMU), LPDDR4X DRAM Memory, and Onboard eMMC Storage in a small form factor of just 55mm x 40mm. RadxaCM5 offers out of box high performance solution for multiple purpose applications, accel‑erates customer’s product development.
+The Radxa CM5 is a System on Module (SoM) based on a the Rockchip RK3588S System onChip (SoC). The Radxa CM5 integrates the Central Process Unit (CPU), Graphics ProcessingUnit (GPU), Neural Processing Unit (NPU), Power Management Unit (PMU), LPDDR4X DRAM Memory, and Onboard eMMC Storage in a small form factor of just 55 × 41 mm. RadxaCM5 offers out of box high performance solution for multiple purpose applications, accel‑erates customer’s product development.
 
 <Tabs queryString="target">
   <TabItem value="cm5" label="Radxa CM5">

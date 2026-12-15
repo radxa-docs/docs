@@ -6,7 +6,7 @@ sidebar_position: 4
 
 ## 产品介绍
 
-瑞莎 CM5 是基于 Rockchip RK3588S 片上系统 (SoC) 的系统模块 (SoM)。瑞莎 CM5 集成了中央处理器 (CPU)、图形处理器 (GPU)、神经处理单元 (NPU)、电源管理单元 (PMU)、LPDDR4X DRAM 内存和板载 eMMC 存储器，外形小巧，仅为 55mm x 40mm。瑞莎 CM5 为多种用途的应用提供了开箱即用的高性能解决方案，加速了客户的产品开发。
+瑞莎 CM5 是基于 Rockchip RK3588S 片上系统 (SoC) 的系统模块 (SoM)。瑞莎 CM5 集成了中央处理器 (CPU)、图形处理器 (GPU)、神经处理单元 (NPU)、电源管理单元 (PMU)、LPDDR4X DRAM 内存和板载 eMMC 存储器，外形小巧，仅为 55 × 41 mm。瑞莎 CM5 为多种用途的应用提供了开箱即用的高性能解决方案，加速了客户的产品开发。
 
 <Tabs queryString="target">
   <TabItem value="cm5" label="CM5 核心板">
