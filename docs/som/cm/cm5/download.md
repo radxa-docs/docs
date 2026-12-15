@@ -12,7 +12,7 @@ sidebar_position: 99
 
 官方
 
-- [瑞莎 CM5 2D dxf](https://dl.radxa.com/cm5/v2200/radxa_cm5_v2200_2d_dxf.zip) - 下载瑞莎 CM5 V2.21 2D 文件
+- [瑞莎 CM5 V2.21 2D DXF](https://dl.radxa.com/cm5/v2210/radxa_cm5_v2210_2d_dxf.zip) - ZIP 压缩包，包含顶面和底面图纸
 - [瑞莎 CM5 3D stp](https://dl.radxa.com/cm5/radxa_cm5_pcba_3d.stp.zip) - 下载瑞莎 CM5 V2.21 2D 文件
 - [瑞莎 CM5 V2.21 原理图 pdf](https://dl.radxa.com/cm5/v2210/radxa_cm5_v2210_schematic.pdf) - 下载瑞莎 CM5 V2.21 的原理图
 - [瑞莎 CM5 V2.21 位号图 pdf](https://dl.radxa.com/cm5/v2210/radxa_cm5_v2210_components_placement_map.pdf) - 下载瑞莎 CM5 V2.21 的元器件位置参考表
