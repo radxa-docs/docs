@@ -11,6 +11,10 @@ import Camera13M214 from '../../../common/accessories/\_camera-13m-214.mdx';
 
 # Radxa Camera 13M 214
 
+:::note
+The GStreamer steps on this page apply to Linux. The stock Android 13 image for the Radxa Cubie A7A (build ID `TQ2A.230405.003.B2`, build date `20250711`) does not support this camera's IMX214 sensor.
+:::
+
 <Camera13M214 product='Radxa Cubie A7A' interface='31-Pin 0.3 mm pitch SMD horizontal FPC connector' connect='Flip type, bottom contact' pins='31-Pin' pitch='0.3mm pitch' orientation='opposite side' board='cubie-a7a' />
 
 ## Install GStreamer

@@ -11,6 +11,10 @@ import Camera13M214 from '../../../common/accessories/\_camera-13m-214.mdx';
 
 # 瑞莎 13M 214 摄像头
 
+:::note
+本页的 GStreamer 步骤适用于 Linux。瑞莎 Cubie A7A 的 Android 13 原厂镜像（构建号 `TQ2A.230405.003.B2`，构建日期 `20250711`）不支持这款摄像头的 IMX214 传感器。
+:::
+
 <Camera13M214 product='瑞莎 Cubie A7A' interface='31-Pin 0.3 mm 间距 SMD 卧式 FPC 接口' connect='翻盖式，下接触' pins='31-Pin' pitch='0.3mm 间距' orientation='异面' board='cubie-a7a'/>
 
 ## 安装 GStreamer
