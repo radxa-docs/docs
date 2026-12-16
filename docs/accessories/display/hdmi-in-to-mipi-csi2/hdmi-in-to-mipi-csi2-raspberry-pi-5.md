@@ -1,7 +1,6 @@
 ---
 sidebar_position: 4
 doc_kind: page
-draft: true
 ---
 
 # 搭配 树莓派 5 使用
@@ -16,6 +15,30 @@ draft: true
 转接板最高可接收 4K @ 30 fps 的 HDMI 输入。Pi 5 使用 4-lane CSI-2，最高可采集 3840 × 2160 @ 30 fps。首次调试建议将 HDMI 信号源设为 1920 × 1080 @ 60 fps。
 
 ## 硬件连接
+
+关闭树莓派并断开电源后接线。准备一根 HDMI 线、一根 AC021 FPC 排线，以及用于 `INT`、`DET` 和可选 I2S 的杜邦线。`INT`、`DET`、I2S 和 `GND` 在 40 针排针上的接法与树莓派 4B 一致。
+
+1. 将 HDMI 信号源的输出口连到转接板的 HDMI IN。
+2. 将 AC021 排线的 22 针端（0.5 mm 间距）接到树莓派 5 的 CAM/DISP 接口，31 针端（0.3 mm 间距）接到转接板的 4-lane CSI-2 接口。将排线两端的露铜面对准各自连接器的触点，插到底后扣紧卡扣。配置 overlay 时，按实际使用的 CAM/DISP 接口选择对应配置。
+3. 按下表连接转接板 7 针排针上的 `INT` 和 `DET`。表中的针脚号为树莓派 5 的 40 针排针物理编号。
+
+| 转接板信号 | Pi 5 物理针脚 | BCM GPIO |
+| ---------- | ------------- | -------- |
+| `INT`      | 11            | GPIO17   |
+| `DET`      | 22            | GPIO25   |
+
+![图 1：树莓派 5 的 HDMI、CSI-2、INT 和 DET 接线示意图](/img/accessories/display/hdmi-in-to-mipi-csi2/hdmi-in-to-mipi-csi2-raspberry-pi-5-video.webp)
+
+若要采集音频，再按下表连接 I2S 和 `GND`。`I2S_MCLK` 留空，`GND` 可接树莓派任一地针。
+
+| 转接板信号           | Pi 5 物理针脚 | BCM GPIO          |
+| -------------------- | ------------- | ----------------- |
+| `I2S_D0`（数据输出） | 38            | GPIO20（PCM DIN） |
+| `I2S_LRCK`（帧时钟） | 35            | GPIO19            |
+| `I2S_SCLK`（位时钟） | 12            | GPIO18            |
+| `GND`                | 39（示例）    | —                 |
+
+![图 2：树莓派 5 的 I2S 和 GND 接线示意图](/img/accessories/display/hdmi-in-to-mipi-csi2/hdmi-in-to-mipi-csi2-raspberry-pi-5-audio.webp)
 
 ## 安装驱动并启用 overlay
 
