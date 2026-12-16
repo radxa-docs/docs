@@ -1,7 +1,6 @@
 ---
 sidebar_position: 4
 doc_kind: page
-draft: true
 ---
 
 # Use with Raspberry Pi 5
@@ -17,7 +16,29 @@ The adapter accepts HDMI input up to 4K at 30 fps. The Pi 5 uses a 4-lane CSI-2 
 
 ## Hardware connections
 
+Shut down the Raspberry Pi and disconnect power before wiring. Prepare an HDMI cable, an AC021 FPC cable, and jumper wires for `INT`, `DET`, and optional I2S audio. The `INT`, `DET`, I2S, and `GND` connections use the same physical pins on the 40-pin header as on the Raspberry Pi 4B.
 
+1. Connect the HDMI source output to the adapter's HDMI IN.
+2. Plug the 22-pin end of the AC021 cable (0.5 mm pitch) into a CAM/DISP connector on the Raspberry Pi 5. Plug the 31-pin end (0.3 mm pitch) into the adapter's 4-lane CSI-2 connector. Align the exposed contacts at each end with the connector contacts, insert the cable fully, and close both latches. Select the overlay configuration for the CAM/DISP connector you use.
+3. Connect `INT` and `DET` from the adapter's 7-pin header as shown below. The pin numbers are physical positions on the Raspberry Pi 5's 40-pin header.
+
+| Adapter signal | Pi 5 physical pin | BCM GPIO |
+| -------------- | ----------------- | -------- |
+| `INT`          | 11                | GPIO17   |
+| `DET`          | 22                | GPIO25   |
+
+![Figure 1 — Raspberry Pi 5 HDMI, CSI-2, INT, and DET wiring](/img/accessories/display/hdmi-in-to-mipi-csi2/hdmi-in-to-mipi-csi2-raspberry-pi-5-video.webp)
+
+To capture audio, also connect I2S and `GND` as shown below. Leave `I2S_MCLK` unconnected. You can use any ground pin on the Raspberry Pi for `GND`.
+
+| Adapter signal           | Pi 5 physical pin | BCM GPIO         |
+| ------------------------ | ----------------- | ---------------- |
+| `I2S_D0` (data out)      | 38                | GPIO20 (PCM DIN) |
+| `I2S_LRCK` (frame clock) | 35                | GPIO19           |
+| `I2S_SCLK` (bit clock)   | 12                | GPIO18           |
+| `GND`                    | 39 (example)      | —                |
+
+![Figure 2 — Raspberry Pi 5 I2S and GND wiring](/img/accessories/display/hdmi-in-to-mipi-csi2/hdmi-in-to-mipi-csi2-raspberry-pi-5-audio.webp)
 
 ## Install the driver and enable the overlay
 
@@ -58,9 +79,9 @@ After installation, run `dkms status` and confirm the RK628 module is `installed
 
 Back up `/boot/firmware/config.txt`, then open it with `sudoedit /boot/firmware/config.txt`. Set `camera_auto_detect` to `0`. In the final `[all]` section, add one `dtoverlay` line for the connector in use.
 
-| Connector | Video only | Video and audio |
-| --- | --- | --- |
-| CAM/DISP0 | `dtoverlay=rk628-pi5` | `dtoverlay=rk628-pi5,audio` |
+| Connector | Video only                 | Video and audio                  |
+| --------- | -------------------------- | -------------------------------- |
+| CAM/DISP0 | `dtoverlay=rk628-pi5`      | `dtoverlay=rk628-pi5,audio`      |
 | CAM/DISP1 | `dtoverlay=rk628-pi5,cam1` | `dtoverlay=rk628-pi5,cam1,audio` |
 
 Disable any other overlay that uses the same CSI connector or I2S pins, then run `sudo reboot`.
@@ -83,11 +104,11 @@ All three device aliases below should be present. This example shows only the li
 /dev/rk628-video -> video0
 ```
 
-| Device path | Purpose |
-| --- | --- |
-| `/dev/rk628-video` | Capture video |
-| `/dev/rk628-media` | Inspect and configure the capture pipeline; also used by the automatic configuration service |
-| `/dev/rk628-subdev` | Query HDMI input timings and RK628 audio status |
+| Device path         | Purpose                                                                                      |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| `/dev/rk628-video`  | Capture video                                                                                |
+| `/dev/rk628-media`  | Inspect and configure the capture pipeline; also used by the automatic configuration service |
+| `/dev/rk628-subdev` | Query HDMI input timings and RK628 audio status                                              |
 
 Then check the driver log.
 
