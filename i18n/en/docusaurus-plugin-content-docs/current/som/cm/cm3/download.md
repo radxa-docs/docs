@@ -106,22 +106,4 @@ When debugging RKISP effects on an RK356X platform with a Debian12 system, you n
 
 ## Quality certification
 
-- [AU RCM](https://dl.radxa.com/cm3/compliance/AU_RCM/)
-
-- [CA IC ID](https://dl.radxa.com/cm3/compliance/CA_IC%20ID/)
-
-- [FCC ID](https://dl.radxa.com/cm3/compliance/FCC%20ID/)
-
-- [JP TELEC](https://dl.radxa.com/cm3/compliance/JP_TELEC/)
-
-- [RED](https://dl.radxa.com/cm3/compliance/RED/)
-
-- [SG_IMDA](https://dl.radxa.com/cm3/compliance/SG_IMDA/)
-
-- [HK OFCA](https://dl.radxa.com/cm3/compliance/HK_OFCA.pdf)
-
-- [PH NTC](https://dl.radxa.com/cm3/compliance/PH_NTC.pdf)
-
-- [SA ICASA](https://dl.radxa.com/cm3/compliance/SA_ICASA.pdf)
-
-- [TH NBTC](https://dl.radxa.com/cm3/compliance/TH_NBTC.pdf)
+See [Radxa CM3 Compliance](../../../compliance/compute-module/radxa-cm3.md) for market-specific identifiers and instructions for requesting certificates.
