@@ -12,6 +12,8 @@ Radxa ZERO 3 拥有一个 **4-lane 22-Pin（0.5mm 间距）** 的 MIPI CSI 接�
 
 ![zero3w csi](/img/zero/zero3/zero3w-csi.webp)
 
+此接口只有一对 CSI 差分时钟信号，不能通过无源 Y 型排线拆分为两路独立的 MIPI CSI 摄像头接口并同时采集图像。
+
 目前支持的摄像头有:
 
 - Raspberry Pi Camera V1.3 (OV5647)
