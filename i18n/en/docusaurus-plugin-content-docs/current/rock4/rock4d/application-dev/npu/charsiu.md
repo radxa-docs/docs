@@ -13,14 +13,20 @@ last_verified: 2026-12-02
 
 # charsiu: an open LLM runtime on the NPU (mainline kernel)
 
-[charsiu](https://github.com/gahingwoo/charsiu) runs language models on the
-**ROCK 4D (RK3576)** NPU through the mainline Linux `rocket` driver
-(`/dev/accel/accel0`). No vendor library is in the execution path: there is no
-`rknpu` driver and no `librkllmrt`. It loads ordinary **GGUF** files (the
-llama.cpp format), so there is no model conversion step.
+[charsiu](https://github.com/gahingwoo/charsiu) turns the **ROCK 4D (RK3576)**
+into a local chat assistant on its NPU. Install one package, pull a model, and
+you have:
 
-It loads llama, qwen2, qwen3, gemma3, gemma4, phi3 and smollm3 models. It can
-also answer questions about images (llama.cpp `mmproj` files) and transcribe
+- a chat in the terminal (`charsiu`), or one question at a time;
+- questions about a picture (`charsiu --image photo.jpg "..."`);
+- an OpenAI and Anthropic compatible API on port 11434, so Open WebUI and
+  similar tools can use the board as their model server.
+
+It runs on the mainline Linux `rocket` driver (`/dev/accel/accel0`) of
+Armbian's edge kernel. No vendor library is in the execution path: there is no
+`rknpu` driver and no `librkllmrt`. It loads ordinary **GGUF** files (the
+llama.cpp format), so there is no model conversion step. It loads llama,
+qwen2, qwen3, gemma3, gemma4, phi3 and smollm3 models, and also transcribes
 speech (whisper.cpp files).
 
 :::note
@@ -29,19 +35,33 @@ Radxa support. Report issues on its
 [repository](https://github.com/gahingwoo/charsiu).
 :::
 
+## Quick start
+
+On a ROCK 4D running Armbian with the edge kernel:
+
+```bash
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.3.1/charsiu_0.3.1_arm64.deb
+sudo apt install ./charsiu_0.3.1_arm64.deb
+charsiu pull qwen3-0.6b-q4
+charsiu
+```
+
+The sections below explain each step.
+
 ## Performance
 
-charsiu v0.2.0 against the vendor's rkllm 1.3.1, Qwen3-0.6B, the same token ids
-on both sides. These numbers were measured on **another RK3576 board** (ArmSoM
-CM5-IO). The ROCK 4D has the same SoC and runs the same kernel driver with the
-same 594 MHz NPU clock, so results should be close; the main difference between
-boards is cooling. Peak memory was 0.73 GB for charsiu and 1.12 GB for the vendor.
+charsiu against the vendor's rkllm 1.3.1 running on Rockchip's own kernel at
+its highest NPU clock, Qwen3-0.6B, the same token ids on both sides. These
+numbers were measured on **another RK3576 board** (ArmSoM CM5-IO). The ROCK 4D
+has the same SoC and runs the same kernel driver with the same 594 MHz NPU
+clock, so results should be close; the main difference between boards is
+cooling.
 
-| Metric                          | charsiu, 594 MHz | vendor, 600 MHz | vendor, 950 MHz |
-| ------------------------------- | ---------------- | --------------- | --------------- |
-| Time to first token, 115 tokens | 405 ms           | 556 ms          | 510 ms          |
-| Time to first token, 139 tokens | 462 ms           | 696 ms          | 585 ms          |
-| Decode, speculation off         | 27.0-28.0 tok/s  | 18.2-18.8 tok/s | 23.2-23.75 tok/s |
+| Metric                                | charsiu, 594 MHz | vendor, 950 MHz  |
+| ------------------------------------- | ---------------- | ---------------- |
+| Time to first token, 128-token prompt | 443 ms           | 502 ms           |
+| Decode, speculation off               | 27.0-28.0 tok/s  | 23.2-23.75 tok/s |
+| Peak memory                           | 0.73 GB          | 1.12 GB          |
 
 The NPU computes int4 weights, which costs some quality compared with the same
 model at four bits on the CPU. The charsiu README gives the perplexity figures.
@@ -65,12 +85,13 @@ model at four bits on the CPU. The charsiu README gives the perplexity figures.
 Install the release package:
 
 ```bash
-curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.2.0/charsiu_0.2.0_arm64.deb
-sudo apt install ./charsiu_0.2.0_arm64.deb
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.3.1/charsiu_0.3.1_arm64.deb
+sudo apt install ./charsiu_0.3.1_arm64.deb
 ```
 
-charsiu is also in the Armbian repository (`sudo apt install charsiu`), but that
-copy can lag behind the newest release.
+The package updates through apt once installed. charsiu is also in the Armbian
+repository (`sudo apt install charsiu`), but that copy can lag behind the
+newest release.
 
 If the kernel cannot drive the NPU, use the installer script instead. It builds
 charsiu, checks the kernel, and on a kernel without NPU support offers Armbian's
@@ -125,5 +146,5 @@ similar tools can connect to it.
 ## References
 
 - charsiu repository: [gahingwoo/charsiu](https://github.com/gahingwoo/charsiu)
-- Kernel and Mesa work for the RK3576 NPU:
-  [gahingwoo/linux-rk3576-npu](https://github.com/gahingwoo/linux-rk3576-npu)
+- Kernel and Mesa work for the Rockchip NPUs:
+  [gahingwoo/linux-rockchip-npu](https://github.com/gahingwoo/linux-rockchip-npu)
