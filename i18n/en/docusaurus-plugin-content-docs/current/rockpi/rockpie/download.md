@@ -9,6 +9,7 @@ title: Resource Download
 
 - [ROCK Pi E V3.0 Schematic (PDF)](https://dl.radxa.com/rockpie/docs/hw/v3.0/radxa_rockpi_e_v3.0_schematic.pdf)
 - [ROCK Pi E V3.0 2D Drawing (DXF in ZIP)](https://dl.radxa.com/rockpie/docs/hw/v3.0/radxa_rockpi_e_v3.0_2d_dxf.zip)
+- [ROCK Pi E 3D (STEP in ZIP)](https://dl.radxa.com/rockpie/docs/hw/ROCKPi_E_3D.step.zip)
 
 ## Loader File
 
