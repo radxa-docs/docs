@@ -22,8 +22,8 @@ charsiu 是独立的第三方开源项目，不属于 Radxa 官方支持范围�
 在运行 Armbian edge 内核的板子上：
 
 ```bash
-curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.3.2/charsiu_0.3.2_arm64.deb
-sudo apt install ./charsiu_0.3.2_arm64.deb
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.0/charsiu_0.4.0_arm64.deb
+sudo apt install ./charsiu_0.4.0_arm64.deb
 charsiu pull qwen3-0.6b-q8
 charsiu
 ```
@@ -66,8 +66,8 @@ llama.cpp 的 Q4_0 在大核上生成更快。charsiu 读提示大约快一倍�
 安装发布版的软件包：
 
 ```bash
-curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.3.2/charsiu_0.3.2_arm64.deb
-sudo apt install ./charsiu_0.3.2_arm64.deb
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.0/charsiu_0.4.0_arm64.deb
+sudo apt install ./charsiu_0.4.0_arm64.deb
 ```
 
 装好之后通过 apt 更新。它还会装上 udev 规则，让 charsiu 运行时调高 NPU 频率，并把
