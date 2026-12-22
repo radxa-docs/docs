@@ -40,8 +40,8 @@ Radxa support. Report issues on its
 On a ROCK 4D running Armbian with the edge kernel:
 
 ```bash
-curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.3.1/charsiu_0.3.1_arm64.deb
-sudo apt install ./charsiu_0.3.1_arm64.deb
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.3.2/charsiu_0.3.2_arm64.deb
+sudo apt install ./charsiu_0.3.2_arm64.deb
 charsiu pull qwen3-0.6b-q4
 charsiu
 ```
@@ -85,8 +85,8 @@ model at four bits on the CPU. The charsiu README gives the perplexity figures.
 Install the release package:
 
 ```bash
-curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.3.1/charsiu_0.3.1_arm64.deb
-sudo apt install ./charsiu_0.3.1_arm64.deb
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.3.2/charsiu_0.3.2_arm64.deb
+sudo apt install ./charsiu_0.3.2_arm64.deb
 ```
 
 The package updates through apt once installed. charsiu is also in the Armbian
