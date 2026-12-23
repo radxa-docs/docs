@@ -38,7 +38,7 @@ charsiu 是独立的第三方开源项目，不属于 Radxa 官方支持范围�
 ```bash
 curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.0/charsiu_0.4.0_arm64.deb
 sudo apt install ./charsiu_0.4.0_arm64.deb
-charsiu pull qwen3-0.6b-q4
+charsiu pull qwen3-0.6b-q8
 charsiu
 ```
 
@@ -46,19 +46,18 @@ charsiu
 
 ## 性能
 
-charsiu 对比运行在 Rockchip 自家内核、NPU 开到最高频率的厂商 rkllm 1.3.1，模型
-Qwen3-0.6B，两边输入相同的 token。以下数据是在**另一块 RK3576 板子**（ArmSoM CM5-IO）
-上测的。ROCK 4D 是同一颗芯片，跑同样的内核驱动，NPU 频率同为 594 MHz，所以结果应该
-相近；不同板子之间主要差在散热。
+模型 Qwen3-0.6B，使用本页的 Q8_0 文件，在**另一块 RK3576 板子**（立创泰山派 3M）上测得，
+CPU 调速器为 `performance`。作为对比，llama.cpp 跑在同一块板子的四个 Cortex-A72 上。
+ROCK 4D 是同一颗芯片，跑同样的内核驱动，所以结果应该相近；不同板子之间主要差在散热。
 
-| 指标                       | charsiu，594 MHz | 厂商，950 MHz    |
-| -------------------------- | ---------------- | ---------------- |
-| 首字延迟，128 个 token 的提示 | 443 ms           | 502 ms           |
-| 生成速度，关闭投机解码      | 27.0-28.0 tok/s  | 23.2-23.75 tok/s |
-| 峰值内存                   | 0.73 GB          | 1.12 GB          |
+| 运行时                          | 生成速度        | 读提示                   |
+| ------------------------------- | --------------- | ------------------------ |
+| charsiu，使用 NPU               | 26.0-26.5 tok/s | 127 个 token，557-573 ms |
+| llama.cpp Q4_0，4 个 Cortex-A72 | 19.5 tok/s      | 128 个 token，1.53 s     |
+| llama.cpp Q8_0，4 个 Cortex-A72 | 10.4 tok/s      | 128 个 token，1.95 s     |
 
-NPU 上用的是 int4 权重，和同一模型在 CPU 上跑四位量化相比会损失一些质量，困惑度数据
-见 charsiu 的 README。
+NPU 上主要用 int4 权重，和同一个文件在 CPU 上运行相比会损失一些质量。困惑度数据，以及一次
+较早的和 Rockchip rkllm 的对比，见 charsiu 的 README。
 
 ## 前提条件
 
@@ -104,7 +103,7 @@ charsiu doctor
 `charsiu pull` 不带参数会列出测试过的模型供选择。也可以直接指定：
 
 ```bash
-charsiu pull qwen3-0.6b-q4
+charsiu pull qwen3-0.6b-q8
 ```
 
 ### 4. 对话

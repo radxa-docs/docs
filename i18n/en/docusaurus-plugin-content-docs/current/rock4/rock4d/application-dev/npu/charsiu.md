@@ -42,7 +42,7 @@ On a ROCK 4D running Armbian with the edge kernel:
 ```bash
 curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.0/charsiu_0.4.0_arm64.deb
 sudo apt install ./charsiu_0.4.0_arm64.deb
-charsiu pull qwen3-0.6b-q4
+charsiu pull qwen3-0.6b-q8
 charsiu
 ```
 
@@ -50,21 +50,21 @@ The sections below explain each step.
 
 ## Performance
 
-charsiu against the vendor's rkllm 1.3.1 running on Rockchip's own kernel at
-its highest NPU clock, Qwen3-0.6B, the same token ids on both sides. These
-numbers were measured on **another RK3576 board** (ArmSoM CM5-IO). The ROCK 4D
-has the same SoC and runs the same kernel driver with the same 594 MHz NPU
-clock, so results should be close; the main difference between boards is
-cooling.
+Qwen3-0.6B with the Q8_0 file used on this page, measured on **another RK3576
+board** (LCKFB TaishanPi 3M) with the CPU governor at `performance`. llama.cpp ran
+on the same board's four Cortex-A72 for comparison. The ROCK 4D has the same SoC
+and runs the same kernel driver, so results should be close; the main difference
+between boards is cooling.
 
-| Metric                                | charsiu, 594 MHz | vendor, 950 MHz  |
-| ------------------------------------- | ---------------- | ---------------- |
-| Time to first token, 128-token prompt | 443 ms           | 502 ms           |
-| Decode, speculation off               | 27.0-28.0 tok/s  | 23.2-23.75 tok/s |
-| Peak memory                           | 0.73 GB          | 1.12 GB          |
+| Runtime                        | Decode         | Prompt                   |
+| ------------------------------ | -------------- | ------------------------ |
+| charsiu on the NPU             | 26.0-26.5 tok/s | 127 tokens in 557-573 ms |
+| llama.cpp Q4_0, 4 x Cortex-A72 | 19.5 tok/s     | 128 tokens in 1.53 s     |
+| llama.cpp Q8_0, 4 x Cortex-A72 | 10.4 tok/s     | 128 tokens in 1.95 s     |
 
-The NPU computes int4 weights, which costs some quality compared with the same
-model at four bits on the CPU. The charsiu README gives the perplexity figures.
+The NPU computes mostly int4 weights, which costs some quality compared with the
+same file on the CPU. The charsiu README gives the perplexity figures, and an
+older comparison with Rockchip's rkllm.
 
 ## Prerequisites
 
@@ -113,7 +113,7 @@ charsiu doctor
 directly:
 
 ```bash
-charsiu pull qwen3-0.6b-q4
+charsiu pull qwen3-0.6b-q8
 ```
 
 ### 4. Chat
