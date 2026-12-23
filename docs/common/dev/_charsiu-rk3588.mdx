@@ -1,0 +1,129 @@
+[charsiu](https://github.com/gahingwoo/charsiu) 让 RK3588 板子用 NPU 当本地聊天助手。
+装一个包、下一个模型，就能用：
+
+- 终端里对话（`charsiu`），或者一次问一个问题；
+- 看图问答（`charsiu --image photo.jpg "..."`）；
+- 11434 端口上的 OpenAI 和 Anthropic 兼容 API，Open WebUI 这类工具可以直接把板子当
+  模型服务器用。
+
+它跑在 Armbian edge 内核的主线 Linux `rocket` 驱动（`/dev/accel/accel0`）上，三个 NPU
+核心都会用上。执行路径里没有任何厂商库：不用 `rknpu` 驱动，也不用 `librkllmrt`，
+也不需要转换模型。它直接加载普通的 **GGUF** 文件（llama.cpp 的格式），支持 llama、
+qwen2、qwen3、gemma3、gemma4、phi3 和 smollm3 模型，也能做语音转写（whisper.cpp 的
+模型文件）。
+
+:::note
+charsiu 是独立的第三方开源项目，不属于 Radxa 官方支持范围。问题与反馈请到其
+[仓库](https://github.com/gahingwoo/charsiu)。
+:::
+
+## 快速开始
+
+在运行 Armbian edge 内核的板子上：
+
+```bash
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.1/charsiu_0.4.1_arm64.deb
+sudo apt install ./charsiu_0.4.1_arm64.deb
+charsiu pull qwen3-0.6b-q8
+charsiu
+```
+
+下面逐步说明。
+
+## 性能
+
+模型 Qwen3-0.6B，在**另一块 RK3588 板子**（立创泰山派 4M）上用 Armbian edge 内核测得，
+CPU 调速器为 `performance`，NPU 频率 1 GHz。作为对比，llama.cpp 跑在同一块板子的四个
+Cortex-A76 上。同一颗芯片的板子跑同样的内核驱动，不同板子之间主要差在散热。
+
+| 运行时                          | 生成速度   | 读提示                       |
+| ------------------------------- | ---------- | ---------------------------- |
+| charsiu，int4 权重（W4A8）      | 41.0 tok/s | 127 个 token，212-218 ms     |
+| charsiu，int8 权重（W8A8）      | 31.2 tok/s | 127 个 token，225-228 ms     |
+| llama.cpp Q4_0，4 个 Cortex-A76 | 53.9 tok/s | 128 个 token，418 ms         |
+| llama.cpp Q8_0，4 个 Cortex-A76 | 31.4 tok/s | 128 个 token，507 ms         |
+
+llama.cpp 的 Q4_0 在大核上生成更快。charsiu 读提示大约快一倍。更大的模型（Qwen3-1.7B、
+Qwen3-4B）、和 Rockchip rknn-llm 的对比以及困惑度数据见 charsiu 的 README。
+
+## 前提条件
+
+- **Armbian**，使用 **edge** 内核，7.3.9 或更新。它带有 NPU 的调频（DVFS），没有它
+  NPU 会停在 200 MHz。用下面的命令确认 NPU 在：
+
+  ```bash
+  ls /dev/accel/
+  ```
+
+  应该能看到 `accel0`。
+- 可用网络，用来下载安装包和模型。
+
+## 步骤
+
+### 1. 安装
+
+安装发布版的软件包：
+
+```bash
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.1/charsiu_0.4.1_arm64.deb
+sudo apt install ./charsiu_0.4.1_arm64.deb
+```
+
+装好之后通过 apt 更新。它还会装上 udev 规则，让 charsiu 运行时调高 NPU 频率，并把
+NPU 的中断固定到一个大核上。
+
+也可以用安装脚本。它会编译 charsiu、检查内核（驱动、DVFS、`render` 组），缺什么就
+给出修复的命令。加 `--dry-run` 时只打印要做的事，不做任何改动：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/gahingwoo/charsiu/stable/scripts/charsiu-install.sh | sh
+```
+
+### 2. 检查板子
+
+```bash
+charsiu doctor
+```
+
+### 3. 下载模型
+
+`charsiu pull` 不带参数会列出测试过的模型供选择。在 RK3588 上请选 Q8_0 文件：
+Qwen3-0.6B 和 Qwen3-1.7B 的 Q8_0，`charsiu pull` 会在旁边一起下载一个步长表，有了它
+NPU 就跑 int4 权重，也就是上表里最快的那条路。
+
+```bash
+charsiu pull qwen3-0.6b-q8
+```
+
+### 4. 对话
+
+```bash
+charsiu                          # 进入对话
+charsiu "what is a bandgap"      # 只问一次
+charsiu --image photo.jpg "图里有什么"
+```
+
+### 5. OpenAI 兼容 API
+
+```bash
+charsiu serve
+```
+
+默认监听 11434 端口，并打印访问地址。客户端可以用 `/v1/chat/completions`（OpenAI）
+或 `/v1/messages`（Anthropic），Open WebUI 这类工具可以直接接上。
+
+## 故障排查
+
+- `charsiu doctor` 会列出缺了什么。提 issue 时请附上它的完整输出。
+- 没有 `/dev/accel/accel0`：`rocket` 模块没有加载或被拉黑了，`charsiu doctor` 会给出
+  修复办法。
+- NPU 上很慢：没有 NPU DVFS 的内核会把 NPU 停在 200 MHz。请用 Armbian 的 edge 内核，
+  7.3.9 或更新。
+- `CHARSIU_NPU=0 charsiu ...` 只用 CPU 运行。如果 CPU 的回答正确而 NPU 不正确，问题
+  出在 NPU 这一侧。
+
+## 参考
+
+- charsiu 仓库：[gahingwoo/charsiu](https://github.com/gahingwoo/charsiu)
+- Rockchip NPU 的内核与 Mesa 工作：
+  [gahingwoo/linux-rockchip-npu](https://github.com/gahingwoo/linux-rockchip-npu)

@@ -13,34 +13,51 @@ last_verified: 2026-12-02
 
 # charsiu：在主线内核上用 NPU 运行开源大模型运行时
 
-[charsiu](https://github.com/gahingwoo/charsiu) 通过主线 Linux 的 `rocket` 驱动
-（`/dev/accel/accel0`）在 **ROCK 4D（RK3576）** 的 NPU 上运行大语言模型。执行路径里
-没有任何厂商库：不用 `rknpu` 驱动，也不用 `librkllmrt`。它直接加载普通的 **GGUF**
-文件（llama.cpp 的格式），不需要转换模型。
+[charsiu](https://github.com/gahingwoo/charsiu) 让 **ROCK 4D（RK3576）** 用 NPU 当本地
+聊天助手。装一个包、下一个模型，就能用：
 
-支持 llama、qwen2、qwen3、gemma3、gemma4、phi3 和 smollm3 模型，也能看图问答
-（llama.cpp 的 `mmproj` 文件）和语音转写（whisper.cpp 的模型文件）。
+- 终端里对话（`charsiu`），或者一次问一个问题；
+- 看图问答（`charsiu --image photo.jpg "..."`）；
+- 11434 端口上的 OpenAI 和 Anthropic 兼容 API，Open WebUI 这类工具可以直接把板子当
+  模型服务器用。
+
+它跑在 Armbian edge 内核的主线 Linux `rocket` 驱动（`/dev/accel/accel0`）上。执行路径里
+没有任何厂商库：不用 `rknpu` 驱动，也不用 `librkllmrt`。它直接加载普通的 **GGUF**
+文件（llama.cpp 的格式），不需要转换模型。支持 llama、qwen2、qwen3、gemma3、gemma4、
+phi3 和 smollm3 模型，也能做语音转写（whisper.cpp 的模型文件）。
 
 :::note
 charsiu 是独立的第三方开源项目，不属于 Radxa 官方支持范围。问题与反馈请到其
 [仓库](https://github.com/gahingwoo/charsiu)。
 :::
 
+## 快速开始
+
+在运行 Armbian edge 内核的 ROCK 4D 上：
+
+```bash
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.1/charsiu_0.4.1_arm64.deb
+sudo apt install ./charsiu_0.4.1_arm64.deb
+charsiu pull qwen3-0.6b-q8
+charsiu
+```
+
+下面逐步说明。
+
 ## 性能
 
-charsiu v0.2.0 对比厂商 rkllm 1.3.1，模型 Qwen3-0.6B，两边输入相同的 token。以下
-数据是在**另一块 RK3576 板子**（ArmSoM CM5-IO）上测的。ROCK 4D 是同一颗芯片，跑同样
-的内核驱动，NPU 频率同为 594 MHz，所以结果应该相近；不同板子之间主要差在散热。峰值
-内存 charsiu 为 0.73 GB，厂商为 1.12 GB。
+模型 Qwen3-0.6B，使用本页的 Q8_0 文件，在**另一块 RK3576 板子**（立创泰山派 3M）上测得，
+CPU 调速器为 `performance`。作为对比，llama.cpp 跑在同一块板子的四个 Cortex-A72 上。
+ROCK 4D 是同一颗芯片，跑同样的内核驱动，所以结果应该相近；不同板子之间主要差在散热。
 
-| 指标                  | charsiu，594 MHz | 厂商，600 MHz   | 厂商，950 MHz    |
-| --------------------- | ---------------- | --------------- | ---------------- |
-| 首字延迟，115 个 token | 405 ms           | 556 ms          | 510 ms           |
-| 首字延迟，139 个 token | 462 ms           | 696 ms          | 585 ms           |
-| 生成速度，关闭投机解码 | 27.0-28.0 tok/s  | 18.2-18.8 tok/s | 23.2-23.75 tok/s |
+| 运行时                          | 生成速度        | 读提示                   |
+| ------------------------------- | --------------- | ------------------------ |
+| charsiu，使用 NPU               | 26.0-26.5 tok/s | 127 个 token，557-573 ms |
+| llama.cpp Q4_0，4 个 Cortex-A72 | 19.5 tok/s      | 128 个 token，1.53 s     |
+| llama.cpp Q8_0，4 个 Cortex-A72 | 10.4 tok/s      | 128 个 token，1.95 s     |
 
-NPU 上用的是 int4 权重，和同一模型在 CPU 上跑四位量化相比会损失一些质量，困惑度数据
-见 charsiu 的 README。
+NPU 上主要用 int4 权重，和同一个文件在 CPU 上运行相比会损失一些质量。困惑度数据，以及一次
+较早的和 Rockchip rkllm 的对比，见 charsiu 的 README。
 
 ## 前提条件
 
@@ -61,12 +78,12 @@ NPU 上用的是 int4 权重，和同一模型在 CPU 上跑四位量化相比�
 安装发布版的软件包：
 
 ```bash
-curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.2.0/charsiu_0.2.0_arm64.deb
-sudo apt install ./charsiu_0.2.0_arm64.deb
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.1/charsiu_0.4.1_arm64.deb
+sudo apt install ./charsiu_0.4.1_arm64.deb
 ```
 
-Armbian 软件源里也有 charsiu（`sudo apt install charsiu`），但那里的版本可能比最新
-发布版旧。
+装好之后通过 apt 更新。Armbian 软件源里也有 charsiu（`sudo apt install charsiu`），
+但那里的版本可能比最新发布版旧。
 
 如果内核还不能驱动 NPU，改用安装脚本。它会编译 charsiu、检查内核，在内核不支持 NPU
 时提供 Armbian 的 edge 内核。加 `--dry-run` 时只打印要做的事，不做任何改动：
@@ -86,7 +103,7 @@ charsiu doctor
 `charsiu pull` 不带参数会列出测试过的模型供选择。也可以直接指定：
 
 ```bash
-charsiu pull qwen3-0.6b-q4
+charsiu pull qwen3-0.6b-q8
 ```
 
 ### 4. 对话
@@ -116,5 +133,5 @@ charsiu serve
 ## 参考
 
 - charsiu 仓库：[gahingwoo/charsiu](https://github.com/gahingwoo/charsiu)
-- RK3576 NPU 的内核与 Mesa 工作：
-  [gahingwoo/linux-rk3576-npu](https://github.com/gahingwoo/linux-rk3576-npu)
+- Rockchip NPU 的内核与 Mesa 工作：
+  [gahingwoo/linux-rockchip-npu](https://github.com/gahingwoo/linux-rockchip-npu)
