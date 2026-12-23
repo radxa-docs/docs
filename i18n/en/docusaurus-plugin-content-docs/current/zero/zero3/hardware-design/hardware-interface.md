@@ -114,6 +114,8 @@ Provides a Micro HDMI port.
 
 The ZERO 3W / 3E provides one **4-lane MIPI CSI** interface with a **22-Pin, 0.5mm pitch** FPC connector.
 
+The connector exposes only one CSI differential clock pair (`CLK0`). A passive Y-splitter cable cannot split the four data lanes into two independent 2-lane CSI interfaces for simultaneous capture from two conventional MIPI CSI cameras.
+
 | PIN | Name              |
 | --- | ----------------- |
 | 1   | GND               |

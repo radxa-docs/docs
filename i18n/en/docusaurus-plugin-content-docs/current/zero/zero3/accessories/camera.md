@@ -12,6 +12,8 @@ The ZERO 3 has a **4-lane 22-Pin (0.5mm pitch)** MIPI CSI interface, defined as 
 
 ![zero3w csi](/img/zero/zero3/zero3w-csi.webp)
 
+This interface has only one CSI differential clock pair. A passive Y-splitter cable cannot provide two independent MIPI CSI camera interfaces for simultaneous image capture.
+
 Currently supported cameras are:
 
 - Raspberry Pi Camera V1.3 (OV5647)
