@@ -40,8 +40,8 @@ Radxa support. Report issues on its
 On a ROCK 4D running Armbian with the edge kernel:
 
 ```bash
-curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.0/charsiu_0.4.0_arm64.deb
-sudo apt install ./charsiu_0.4.0_arm64.deb
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.1/charsiu_0.4.1_arm64.deb
+sudo apt install ./charsiu_0.4.1_arm64.deb
 charsiu pull qwen3-0.6b-q8
 charsiu
 ```
@@ -85,8 +85,8 @@ older comparison with Rockchip's rkllm.
 Install the release package:
 
 ```bash
-curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.0/charsiu_0.4.0_arm64.deb
-sudo apt install ./charsiu_0.4.0_arm64.deb
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.1/charsiu_0.4.1_arm64.deb
+sudo apt install ./charsiu_0.4.1_arm64.deb
 ```
 
 The package updates through apt once installed. charsiu is also in the Armbian

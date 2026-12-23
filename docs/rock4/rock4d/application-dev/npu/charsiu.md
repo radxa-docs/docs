@@ -36,8 +36,8 @@ charsiu 是独立的第三方开源项目，不属于 Radxa 官方支持范围�
 在运行 Armbian edge 内核的 ROCK 4D 上：
 
 ```bash
-curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.0/charsiu_0.4.0_arm64.deb
-sudo apt install ./charsiu_0.4.0_arm64.deb
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.1/charsiu_0.4.1_arm64.deb
+sudo apt install ./charsiu_0.4.1_arm64.deb
 charsiu pull qwen3-0.6b-q8
 charsiu
 ```
@@ -78,8 +78,8 @@ NPU 上主要用 int4 权重，和同一个文件在 CPU 上运行相比会损�
 安装发布版的软件包：
 
 ```bash
-curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.0/charsiu_0.4.0_arm64.deb
-sudo apt install ./charsiu_0.4.0_arm64.deb
+curl -fLO https://github.com/gahingwoo/charsiu/releases/download/v0.4.1/charsiu_0.4.1_arm64.deb
+sudo apt install ./charsiu_0.4.1_arm64.deb
 ```
 
 装好之后通过 apt 更新。Armbian 软件源里也有 charsiu（`sudo apt install charsiu`），
