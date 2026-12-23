@@ -40,9 +40,10 @@ Android:
 百度网盘分享链接会定期更新镜像文件，推荐通过百度网盘下载获取最新镜像。
 
 **版本说明：**
+
 - **R 版本**：经过测试的稳定版本，推荐使用
 - **T 版本**：测试版本（仅用于评估）
-:::
+  :::
 - [百度网盘下载（radxa-cm3-io）](https://pan.baidu.com/s/56vG8RCxe-5T_27AWQcREGA#list/path=%2Fsharelink3108273493-988411983016443%2Fimage-release%2Fradxa-cm3-io&parentPath=%2Fsharelink3108273493-988411983016443)
 - [百度网盘下载（radxa-cm3-rpi-cm4-io）](https://pan.baidu.com/s/56vG8RCxe-5T_27AWQcREGA#list/path=%2Fsharelink3108273493-988411983016443%2Fimage-release%2Fradxa-cm3-rpi-cm4-io&parentPath=%2Fsharelink3108273493-988411983016443)
 - [百度网盘下载（radxa-cm3-sodimm-io）](https://pan.baidu.com/s/56vG8RCxe-5T_27AWQcREGA#list/path=%2Fsharelink3108273493-988411983016443%2Fimage-release%2Fradxa-cm3-sodimm-io&parentPath=%2Fsharelink3108273493-988411983016443)
@@ -119,22 +120,4 @@ Android:
 
 ## Quality certification
 
-- [AU RCM](https://dl.radxa.com/cm3/compliance/AU_RCM/)
-
-- [CA IC ID](https://dl.radxa.com/cm3/compliance/CA_IC%20ID/)
-
-- [FCC ID](https://dl.radxa.com/cm3/compliance/FCC%20ID/)
-
-- [JP TELEC](https://dl.radxa.com/cm3/compliance/JP_TELEC/)
-
-- [RED](https://dl.radxa.com/cm3/compliance/RED/)
-
-- [SG_IMDA](https://dl.radxa.com/cm3/compliance/SG_IMDA/)
-
-- [HK OFCA](https://dl.radxa.com/cm3/compliance/HK_OFCA.pdf)
-
-- [PH NTC](https://dl.radxa.com/cm3/compliance/PH_NTC.pdf)
-
-- [SA ICASA](https://dl.radxa.com/cm3/compliance/SA_ICASA.pdf)
-
-- [TH NBTC](https://dl.radxa.com/cm3/compliance/TH_NBTC.pdf)
+请参阅 [Radxa CM3 合规认证](../../../compliance/compute-module/radxa-cm3.md)，查看各市场的认证编号及证书获取方式。
