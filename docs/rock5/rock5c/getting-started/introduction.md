@@ -108,7 +108,7 @@ ROCK 5C 提供了完整的硬件设计原理图和软件源代码，这一特性
     </tr>
     <tr>
         <td align="center">摄像头</td>
-        <td align="center" colspan="2"> 1x 4 通道 MIPI CSI 接口(支持 2x 2 通道 MIPI CSI 摄像头)</td>
+        <td align="center" colspan="2">1 个 MIPI CSI 接口：一路 4 通道或两路各 2 通道</td>
     </tr>
     <tr>
         <td align="center">其他</td>
@@ -123,3 +123,5 @@ ROCK 5C 提供了完整的硬件设计原理图和软件源代码，这一特性
         <td align="center" colspan="2">86 x 56 mm</td>
     </tr>
 </table>
+
+双摄模式下，两路摄像头共用板上的一个 MIPI CSI 接口，需使用与该接口引脚定义匹配的分线转接板或排线。不支持一路 4 通道与一路 2 通道同时连接。选用双摄方案前，请在目标系统镜像上验证两颗摄像头及其驱动能否同时采集。
