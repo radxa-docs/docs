@@ -117,6 +117,8 @@ Cubie A7S includes one USB 2.0 Type‑A port, one USB 2.0 Type‑C port (USB‑C
 
 Cubie A7S includes one FPC connector for high-speed expansion, supporting PCIe 3.0 x1 and NVMe SSD expansion.
 
+Before connecting an M.2 NVMe adapter, check the connector type, cable contact orientation, and pinout at both ends. The Cubie A7S uses an FPC connector, not an I-PEX connector, on the board side. A cable that fits is not necessarily compatible. For the board-side pinout, see the schematic for your board revision under [Hardware design downloads](../download.md#hardware-design).
+
 ### Status LEDs
 
 Cubie A7S includes one power LED and one status LED.
