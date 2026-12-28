@@ -57,11 +57,12 @@ This page contains legacy system images for Cubie A7Z and is no longer updated.
 
 ### Android
 
-Compatible with microSD cards and onboard UFS on UFS-equipped models.
+Both Android images support booting from a microSD card or from onboard UFS on UFS-equipped models.
 
 #### FEL System Image
 
-- [Radxa Cubie A7Z Android 13](https://github.com/radxa/allwinner-android-manifests/releases/download/A733-Android13-20250917/a733_android13_radxa_a7z_20250917_uart0.zip)
+- [Radxa Cubie A7Z V2.0 Android 13](https://github.com/radxa/allwinner-android13/releases/download/A7Z-Android13-20261228/radxa-cubie-a7z-android13-release-20261228.zip)
+- [Radxa Cubie A7Z V1.1x Android 13](https://github.com/radxa/allwinner-android-manifests/releases/download/A733-Android13-20250917/a733_android13_radxa_a7z_20250917_uart0.zip)
 
 ## Flashing Tools
 
