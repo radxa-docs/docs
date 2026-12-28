@@ -108,7 +108,7 @@ ROCK 5C provides complete hardware design schematics and software source code, a
     </tr>
     <tr>
         <td align="center">Camera</td>
-        <td align="center" colspan="2">1x4 lane MIPI CSI</td>
+        <td align="center" colspan="2">One MIPI CSI connector: one 4-lane link or two 2-lane links</td>
     </tr>
     <tr>
         <td align="center">Others</td>
@@ -123,3 +123,5 @@ ROCK 5C provides complete hardware design schematics and software source code, a
         <td align="center" colspan="2">86 x 56 mm</td>
     </tr>
 </table>
+
+For two cameras, both links share the board's MIPI CSI connector and require a breakout adapter or cable that matches its pinout. A 4-lane and a 2-lane camera cannot be connected at the same time. Before selecting a dual-camera setup, verify that both cameras and their drivers can capture simultaneously on your target system image.
