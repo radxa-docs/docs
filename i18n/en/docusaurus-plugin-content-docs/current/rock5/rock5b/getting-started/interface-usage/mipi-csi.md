@@ -9,7 +9,13 @@ import CAMERA from "../../../../common/accessories/\_camera-usage.mdx";
 ## Interface differences
 
 - The ROCK 5B has one four-lane(can be split into 2x two-lane) MIPI CSI Camera connector.
-- The ROCK 5B+ is equipped with two four-channel MIPI CSI camera connectors connector.
+- The ROCK 5B+ is equipped with two four-lane MIPI CSI camera connectors.
+
+:::note
+
+The MIPI CSI connectors on the ROCK 5B and ROCK 5B+ accept digital video, not analog composite video (CVBS). Do not connect a CVBS camera or receiver directly to these connectors. Use a CVBS capture device supported by your operating system. If you need four simultaneous streams, check that the device can capture all four inputs at once, not just switch between them.
+
+:::
 
 ## Support List
 

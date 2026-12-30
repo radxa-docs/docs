@@ -11,6 +11,12 @@ import CAMERA from "../../../../common/accessories/\_camera-usage.mdx";
 - ROCK 5B 有一个四通道（可分为 2x 双通道）MIPI CSI 摄像头连接器。
 - ROCK 5B+ 配备了两个四通道 MIPI CSI 摄像头连接器。
 
+:::note
+
+ROCK 5B 和 ROCK 5B+ 的 MIPI CSI 接口接收数字视频信号，不能直接连接输出模拟复合视频（CVBS）的摄像头或接收机。请使用系统支持的 CVBS 视频采集设备。若要同时采集四路视频，请确认采集设备支持四路同时采集，而不只是切换四个输入源。
+
+:::
+
 ## 支持列表
 
 <Tabs queryString="versions">
