@@ -24,7 +24,7 @@ These are third-party community projects, not a system supported by Radxa. Repor
 
 ## What works under Windows
 
-From the status table in the woa-rockchip README and the edk2-rk3576 ROCK 4D notes, each result from one ROCK 4D with Windows 11 23H2. Firmware 0.5.0 is the oldest that works; use the [latest release](https://github.com/gahingwoo/edk2-rk3576/releases/latest).
+From the status table in the woa-rockchip README and the edk2-rk3576 ROCK 4D notes, each result from one ROCK 4D with Windows 11 23H2. Use the [latest firmware](https://github.com/gahingwoo/edk2-rk3576/releases/latest).
 
 | Feature                                              | Status                                                                    |
 | ---------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -41,7 +41,7 @@ From the status table in the woa-rockchip README and the edk2-rk3576 ROCK 4D not
 | UFS                                                  | not available, no driver                                                  |
 
 :::caution
-Use [driver package 0.8.1](https://github.com/gahingwoo/woa-rockchip/releases/tag/0.8.1) or later. It fixes a security problem in the GPU driver of 0.7.0 and 0.8.0. To update an installed Windows, unpack the package, run `install.cmd /online rock4d` as administrator and restart.
+Use the [latest driver package](https://github.com/gahingwoo/woa-rockchip/releases/latest). The GPU driver of early versions has a security problem. To update an installed Windows, install [Rockchip Tools](https://github.com/gahingwoo/rockchip-tools/releases/latest) on the board, open its "Updates" page, choose "Check now", then "Update all", and restart.
 :::
 
 ![The Mali-G52 GPU in Windows Task Manager, with the RK3576 monitor](/img/rock4/4d/windows-gpu-task-manager.webp)
@@ -56,7 +56,7 @@ The NPU driver running Llama 3.2 1B. Screenshot from the woa-rockchip project (g
 
 - A ROCK 4D, an NVMe SSD, a USB keyboard and an HDMI display.
 - A microSD card of 16 GB or more, or a USB enclosure for the NVMe SSD.
-- [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases/latest) 0.4.0 or later. Older versions can fail to write the microSD card or the NVMe SSD on Windows and Linux.
+- The latest [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases/latest).
 - A Linux or macOS computer for the firmware (steps 1 and 2). Writing over MaskROM from a Windows computer is not available for the ROCK 4D yet. Step 3 also works on Windows.
 - A USB-A to USB-A cable (the ROCK 4D's USB-C port carries power only).
 - A Windows 11 23H2 ARM64 ISO and a valid licence. Where to get one: Maskrom Studio's [Windows image notes](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/windows-image.md).
@@ -64,7 +64,7 @@ The NPU driver running Llama 3.2 1B. Screenshot from the woa-rockchip project (g
 ## Steps
 
 1. Enter MaskROM mode: connect the upper USB 3.0 port of the ROCK 4D to the computer with the USB-A to USB-A cable, then hold the MaskROM button while plugging in the power supply. The computer sees USB device `2207:350e`.
-2. Write the UEFI firmware: in Maskrom Studio, choose Radxa ROCK 4D, then "Install or update the boot firmware". The browser tool [flash.gahingwoo.com](https://flash.gahingwoo.com/) (Chrome or Edge, on Linux or macOS) also works, or download `ROCK4D-spi-edk2-<version>.img` from the [edk2-rk3576 releases](https://github.com/gahingwoo/edk2-rk3576/releases/latest) and write it with `rkdeveloptool wl 0`. Windows needs firmware 0.5.0 or later.
+2. Write the UEFI firmware: in Maskrom Studio, choose Radxa ROCK 4D, then "Install or update the boot firmware". The browser tool [flash.gahingwoo.com](https://flash.gahingwoo.com/) (Chrome or Edge, on Linux or macOS) also works, or download `ROCK4D-spi-edk2-<version>.img` from the [edk2-rk3576 releases](https://github.com/gahingwoo/edk2-rk3576/releases/latest) and write it with `rkdeveloptool wl 0`.
 3. Write Windows: put the microSD card in the computer. In Maskrom Studio's Simple mode choose Radxa ROCK 4D, "Install Windows" and the Windows image. The app adds the driver package and writes the card; the SPI NOR is not touched.
 
    ![Choosing the board in Maskrom Studio](/img/rock4/4d/windows-maskrom-studio-board-en.webp)
@@ -84,7 +84,7 @@ Keep "CPU Idle States" Disabled (the default) in firmware setup. With it on, Win
 
 ## Windows and Armbian
 
-Maskrom Studio can write Armbian to a microSD card together with Windows (this combination has run only in CI so far): use Advanced mode, with the NVMe SSD in a USB enclosure. It reads the board over MaskROM first, so it needs a Linux or macOS computer, and firmware 0.5.0 or later. Put the card in after Windows has finished installing. Armbian starts once from "Armbian (U-Boot)" in the firmware's boot manager; the next restart is UEFI again. In Armbian, do not run `armbian-install` or the bootloader update of `armbian-config`: they can overwrite the firmware on the SPI NOR.
+Maskrom Studio can write Armbian to a microSD card together with Windows (this combination has run only in CI so far): use Advanced mode, with the NVMe SSD in a USB enclosure. It reads the board over MaskROM first, so it needs a Linux or macOS computer, and the latest firmware. Put the card in after Windows has finished installing. Armbian starts once from "Armbian (U-Boot)" in the firmware's boot manager; the next restart is UEFI again. In Armbian, do not run `armbian-install` or the bootloader update of `armbian-config`: they can overwrite the firmware on the SPI NOR.
 
 ![Choosing an Armbian image in Maskrom Studio](/img/rock4/4d/windows-maskrom-studio-armbian-en.webp)
 
