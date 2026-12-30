@@ -54,7 +54,7 @@ Other parts:
 :::warning NVMe
 The NVMe driver is written by the community, with no promise that it is stable. It takes the place of the driver of Windows, which can freeze on the RK3588. Keep a copy of important files. Something wrong? [Open an issue](https://github.com/gahingwoo/woa-rockchip/issues).
 
-The installer stick in the steps below installs this driver. Installing the drivers in a Windows that is already there does not. It has been tested on a TaishanPi 4M only. It has not been run on a ROCK 5 yet.
+Maskrom Studio and the installer stick in the steps below install this driver. Installing the drivers in a Windows that is already there does not. It has been tested on a TaishanPi 4M only. It has not been run on a ROCK 5 yet.
 :::
 
 :::warning SATA
@@ -98,8 +98,26 @@ The documentation of each project has the details.
 
 1. **Write the firmware.** Follow the [flashing instructions of edk2-rk3588](https://github.com/gahingwoo/edk2-rk3588#3-flash-the-firmware) to write the image to the SPI NOR, a microSD card or the eMMC. No other storage device may have U-Boot on it, or the board can start that first. The GPU, the video decoder and the NPU are on by default in the firmware; no setting has to be changed. If you do not want to flash anything, skip this step: see [Without flashing](#without-flashing).
 
-2. **Install Windows 11.** Skip this step if the board already runs Windows 11 24H2 or later. Otherwise use the installer stick of woa-rockchip. It puts Windows onto an NVMe drive, the eMMC or a microSD card of 32 GB or more, and erases the whole drive that you choose. Firmware on that drive stays. The drivers on the stick are the ones that run on the TaishanPi 4M, but these steps have not been done on a ROCK 5 yet.
-   - You need a USB stick of 16 GB or more and an ARM64 ISO of Windows 11, version 24H2 or later.
+2. **Install Windows 11.** Skip this step if the board already runs Windows 11 24H2 or later. Otherwise use one of the two ways below. Both need an ARM64 ISO of Windows 11, version 24H2 or later. Both have been done on a TaishanPi 4M, not on a ROCK 5 yet.
+
+   **Way 1: onto an NVMe drive with Maskrom Studio (recommended).** Your computer writes a microSD card of 16 GB or more, and the board installs Windows from it onto its NVMe drive. This erases the card and the NVMe drive. The firmware must be in the SPI NOR or on the eMMC, not on this card.
+   - Install the latest [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases/latest) on your computer. It runs on Windows, macOS and Linux.
+   - Put the microSD card in the computer. On the page "Board" open "More boards" and choose your board.
+
+   ![The list "More boards" of Maskrom Studio with the Radxa ROCK 5B chosen](/img/common/other-system/windows-uefi/maskrom-studio-board-en.webp)
+
+   - Choose "Install Windows", then the ISO.
+
+   ![Maskrom Studio with "Install Windows" and a Windows file chosen for the ROCK 5B](/img/common/other-system/windows-uefi/maskrom-studio-windows-en.webp)
+
+   - Choose the microSD card on the page "Get ready". Check everything on the page "Confirm", then start.
+   - Put the card in the board, with the NVMe drive, a keyboard and a display connected, and power on. If another system starts, restart, press Esc and choose the card in Boot Manager.
+   - The screen shows the NVMe drive it found. Check the model and the size, then type `ERASE` and press Enter. Take the card out when the screen says so. The board restarts into Windows.
+
+   The drivers are installed together with Windows, so you can skip step 3.
+
+   **Way 2: with the installer stick.** The installer stick of woa-rockchip puts Windows onto an NVMe drive, the eMMC or a microSD card of 32 GB or more, and erases the whole drive that you choose. Firmware on that drive stays.
+   - You need a USB stick of 16 GB or more.
    - Download `woa-rk3588-installer-<version>.img.xz` from the [woa-rockchip release page](https://github.com/gahingwoo/woa-rockchip/releases/latest) and write it to the stick with [balenaEtcher](https://etcher.balena.io/). This erases the stick.
    - Plug the stick in again and copy `sources\install.wim` from the ISO to the drive `WINDOWS`.
    - Put the stick into a USB 3 port of the board. Press Esc at power-on and choose the stick in Boot Manager.

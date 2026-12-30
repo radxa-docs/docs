@@ -54,7 +54,7 @@ Vulkan 1.4 怎样打开或关闭，见 [RK3588 上的 Vulkan](https://github.com
 :::warning NVMe
 NVMe 驱动是社区自己写的，不保证稳定。Windows 自带的 NVMe 驱动在 RK3588 上可能会卡死，所以用它代替。重要文件请另外备份。有问题请到仓库[开 issue](https://github.com/gahingwoo/woa-rockchip/issues)。
 
-步骤概览里的安装 U 盘会装上这个驱动。在已有的 Windows 里安装驱动时，不包含它。它只在 TaishanPi 4M 上测试过，还没有在 ROCK 5 上运行过。
+步骤概览里的 Maskrom Studio 和安装 U 盘都会装上这个驱动。在已有的 Windows 里安装驱动时，不包含它。它只在 TaishanPi 4M 上测试过，还没有在 ROCK 5 上运行过。
 :::
 
 :::warning SATA
@@ -98,8 +98,26 @@ edk2-rk3588 提供 ROCK 5A、5B、5B+ 和 5 ITX 的镜像。ROCK 5 系列的其�
 
 1. **写入固件。** 按 [edk2-rk3588 的刷写说明](https://github.com/gahingwoo/edk2-rk3588/blob/master/docs/boards.zh-CN.md)把镜像写入 SPI NOR、microSD 卡或 eMMC。其他存储设备上不能留有 U-Boot，否则板子可能先启动它。GPU、视频解码和 NPU 在固件里默认打开，不用改设置。不想刷写固件时，可以跳过这一步，见[不刷写固件](#不刷写固件)。
 
-2. **安装 Windows 11。** 板子上已经有 Windows 11 24H2 或更新版本时，跳过这一步。否则用 woa-rockchip 的安装 U 盘，把 Windows 装到 NVMe 硬盘、eMMC 或 microSD 卡（32 GB 或更大）。安装会清空所选的整块盘；如果固件也在这块盘上，固件会保留。U 盘里的驱动就是在 TaishanPi 4M 上运行的那些，但这些安装步骤还没有在 ROCK 5 上做过。
-   - 准备一个 16 GB 或更大的 U 盘，以及 ARM64 版 Windows 11 的 ISO（24H2 或更新版本）。
+2. **安装 Windows 11。** 板子上已经有 Windows 11 24H2 或更新版本时，跳过这一步。否则从下面两种方式中选一种。两种方式都需要 ARM64 版 Windows 11 的 ISO（24H2 或更新版本）。两种方式都在 TaishanPi 4M 上做过，还没有在 ROCK 5 上做过。
+
+   **方式一：用 Maskrom Studio 装到 NVMe 硬盘（推荐）。** 电脑先写一张 microSD 卡（16 GB 或更大），板子再从卡上把 Windows 装到 NVMe 硬盘。microSD 卡和 NVMe 硬盘上的内容都会被清除。固件必须在 SPI NOR 或 eMMC 里，不能在这张卡上。
+   - 在电脑上安装最新版的 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases/latest)，支持 Windows、macOS 和 Linux。
+   - 把 microSD 卡插到电脑上。在“开发板”页展开“更多开发板”，选择自己的板子。
+
+   ![Maskrom Studio 的“更多开发板”列表，选中了 Radxa ROCK 5B](/img/common/other-system/windows-uefi/maskrom-studio-board.webp)
+
+   - 选择“安装 Windows”，再选择 ISO。
+
+   ![在 Maskrom Studio 中为 ROCK 5B 选择“安装 Windows”和 Windows 文件](/img/common/other-system/windows-uefi/maskrom-studio-windows.webp)
+
+   - 在“准备”页选择这张 microSD 卡，在“确认”页核对后开始写入。
+   - 把卡插到板子上，接好 NVMe 硬盘、键盘和显示器，然后开机。如果启动了其他系统，重启并按 Esc，在 Boot Manager 中选择 microSD 卡。
+   - 屏幕会显示找到的 NVMe 硬盘。核对型号和容量后，输入 `ERASE` 并按回车。看到提示后取出卡，板子会重启进入 Windows。
+
+   驱动会随 Windows 一起安装，所以可以跳过第 3 步。
+
+   **方式二：用安装 U 盘。** woa-rockchip 的安装 U 盘可以把 Windows 装到 NVMe 硬盘、eMMC 或 microSD 卡（32 GB 或更大）。安装会清空所选的整块盘；如果固件也在这块盘上，固件会保留。
+   - 准备一个 16 GB 或更大的 U 盘。
    - 从 [woa-rockchip 发布页](https://github.com/gahingwoo/woa-rockchip/releases/latest)下载 `woa-rk3588-installer-<version>.img.xz`，用 [balenaEtcher](https://etcher.balena.io/) 写入 U 盘。U 盘里原有的内容会被清除。
    - 重新插入 U 盘，把 ISO 里的 `sources\install.wim` 复制到 `WINDOWS` 盘。
    - 把 U 盘插到板子的 USB 3 接口，开机时按 Esc，在 Boot Manager 中选择 U 盘。
