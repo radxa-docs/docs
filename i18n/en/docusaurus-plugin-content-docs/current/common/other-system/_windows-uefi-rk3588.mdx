@@ -1,0 +1,150 @@
+The community projects below provide UEFI firmware and drivers for Windows 11 on Arm for boards with an RK3588 or RK3588S.
+
+:::note
+These are third-party community projects, not a system supported by Radxa. Report problems to the repository of the project, not to Radxa.
+:::
+
+:::caution Not yet tested on a ROCK 5
+The author of the projects runs firmware built from the same code and the same drivers on another RK3588 board, the TaishanPi 4M. The drivers are made for the RK3588 itself, so in theory they fit the ROCK 5 as well, but **they have not been run on any ROCK 5 yet**. On this page, "driver available" means that the part is in the chip and that a driver for it exists. It does not mean that it has been seen working on a ROCK 5.
+
+Testers are wanted. Whether it works or not, please send a short [board report](https://github.com/gahingwoo/wddm-mali/issues/new?template=board_report.yml) (needs a GitHub account, no logs).
+:::
+
+## Projects
+
+| Project                                                           | What it is                                                                                            |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [edk2-rk3588](https://github.com/gahingwoo/edk2-rk3588)           | UEFI firmware for RK3588 and RK3588S boards                                                           |
+| [woa-rockchip](https://github.com/gahingwoo/woa-rockchip)         | Windows on Arm driver package for Rockchip boards, with the two drivers below                         |
+| [wddm-mali](https://github.com/gahingwoo/wddm-mali)               | Windows graphics driver for Mali GPUs, on the RK3588 the Mali-G610                                    |
+| [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu) | Windows NPU driver for the RK3588 and RK3576                                                          |
+| [rockchip-tools](https://github.com/gahingwoo/rockchip-tools)     | Windows program with a graphical interface: installs and updates drivers, shows temperatures and load |
+
+## Which drivers there are
+
+The ROCK 5A, 5B, 5B+ and 5 ITX all have the four drivers below, with no difference between these boards:
+
+| Part                | Driver           | Notes                                                                                                                                                                                                            |
+| ------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GPU                 | driver available | Direct3D 10 and 11 (up to feature level 10_1), OpenGL up to 3.1, Vulkan 1.4, and OpenCL for ARM64 programs. No Direct3D 12. [Which programs run](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/3d.md) |
+| Video decoder (VPU) | driver available | H.264, HEVC, VP9 and AV1, tested on the TaishanPi 4M in Edge, Chrome and ffmpeg. 10-bit video is off by default. [Video playback](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/video.md)             |
+| NPU                 | driver available | Runs language models only, see [NPU](#npu)                                                                                                                                                                       |
+| USB 2.0 ports       | driver available | Needs Windows 11 24H2 or later                                                                                                                                                                                   |
+
+Vulkan 1.4: see [Vulkan on the RK3588](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/3d.md#vulkan-on-the-rk3588) for how it is switched on or off. It has not passed a conformance test, and DXVK and most Vulkan games do not run. Vulkan, too, has been run on the TaishanPi 4M only.
+
+Video encoding (H.264, HEVC) is experimental. It has been tested with ffmpeg on the TaishanPi 4M only, and the `rk3588` driver list, the one for the ROCK 5, does not install it.
+
+![Windows 11 on the TaishanPi 4M: Edge plays a 4K H.264 film, Task Manager shows the Mali-G610 GPU and the NPU](/img/common/other-system/windows-uefi/tspi4m-video-decoder.webp)
+
+Screenshot taken on a TaishanPi 4M, not on a ROCK 5. From the woa-rockchip project. Film: [Big Buck Bunny](https://www.bigbuckbunny.org), (c) Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+Other parts:
+
+| Part                    | ROCK 5A                                                                                                  | ROCK 5B, 5B+, 5 ITX                                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Ethernet                | on the installer stick, or [worproject's driver](https://github.com/worproject/Rockchip-Windows-Drivers) | the network chip maker's ARM64 driver, when Windows has none |
+| USB 3                   | included in Windows                                                                                      | included in Windows                                          |
+| SATA                    | does not work, see the warning below                                                                     | does not work, see the warning below                         |
+| microSD card, eMMC      | on the installer stick, or worproject's driver                                                           | on the installer stick, or worproject's driver               |
+| Headphone jack (ES8316) | no driver                                                                                                | no driver                                                    |
+| HDMI audio              | not offered by the firmware                                                                              | not offered by the firmware                                  |
+| NVMe                    | driver written by the community, see the warning below                                                   | driver written by the community, see the warning below       |
+
+:::warning NVMe
+The NVMe driver is written by the community, with no promise that it is stable. It takes the place of the driver of Windows, which can freeze on the RK3588. Keep a copy of important files. Something wrong? [Open an issue](https://github.com/gahingwoo/woa-rockchip/issues).
+
+The installer stick in the steps below installs this driver. Installing the drivers in a Windows that is already there does not. It has been tested on a TaishanPi 4M only. It has not been run on a ROCK 5 yet.
+:::
+
+:::warning SATA
+SATA drives do not work in Windows on the RK3588 today. This includes the SATA ports of the ROCK 5 ITX. The status table of worproject says that the SATA driver included in Windows makes the system hang at the start. The installer stick turns this driver off. With any other Windows, unplug SATA drives before you start it. Do not install Windows on a SATA drive.
+:::
+
+## NPU
+
+The [released firmware of edk2-rk3588](https://github.com/gahingwoo/edk2-rk3588/releases/latest) has the NPU on by default at 750 MHz on the ROCK 5A, 5B, 5B+ and 5 ITX. The firmware setup also offers 1 GHz, which raises the NPU's supply from 800 mV to 850 mV.
+
+- What it does: it runs language models with [charsiu](https://github.com/gahingwoo/charsiu). [How to install and use it](https://github.com/gahingwoo/woa-rockchip-npu/blob/main/docs/use.md).
+- Windows 11 24H2 and later use an MCDM driver: Windows lists the NPU as a device of its own, and Task Manager shows the load of each of its three cores. This was seen on the TaishanPi 4M.
+- What it does not do: Copilot, DirectML and Windows ML cannot use this NPU.
+
+![Task Manager on the TaishanPi 4M shows the load of the three cores of the RK3588 NPU, next to it Charsiu Desktop answers a question](/img/common/other-system/windows-uefi/tspi4m-npu.webp)
+
+Shown on a TaishanPi 4M, not on a ROCK 5. The NPU runs Llama 3.2 1B, with a development build of charsiu. From the woa-rockchip-npu project.
+
+## Before you start
+
+- Back up the data on every storage device of the board. Writing the firmware and installing Windows erase the target drive.
+- Make sure that you can write your old firmware back: keep its image and know how your board enters Maskrom mode. The table below links to the Radxa pages for your board.
+- Neither the firmware nor the driver package includes Windows. You need your own ARM64 image of Windows 11 and a valid licence. 24H2 or later is recommended; the author tests mostly on 26H2.
+- Fit a heatsink. The firmware tells Windows to shut down at 105 °C, and the chip resets at 110 °C.
+
+## Firmware image
+
+:::danger
+Use the image of your own board only. Voltages and pins can differ between boards, and a wrong image can damage the board.
+
+edk2-rk3588 has images for the ROCK 5A, 5B, 5B+ and 5 ITX. There is no image for the other models of the ROCK 5 series, such as the ROCK 5C, 5T and 5 ITX+. Do not use the image of a similar model instead.
+:::
+
+{props.children}
+
+On the release page, download the file of your board from the list "Assets". The checksums are in [SHA256SUMS.txt](https://github.com/gahingwoo/edk2-rk3588/releases/latest/download/SHA256SUMS.txt).
+
+## Steps in short
+
+The documentation of each project has the details.
+
+1. **Write the firmware.** Follow the [flashing instructions of edk2-rk3588](https://github.com/gahingwoo/edk2-rk3588#3-flash-the-firmware) to write the image to the SPI NOR, a microSD card or the eMMC. No other storage device may have U-Boot on it, or the board can start that first. The GPU, the video decoder and the NPU are on by default in the firmware; no setting has to be changed. If you do not want to flash anything, skip this step: see [Without flashing](#without-flashing).
+
+2. **Install Windows 11.** Skip this step if the board already runs Windows 11 24H2 or later. Otherwise use the installer stick of woa-rockchip. It puts Windows onto an NVMe drive, the eMMC or a microSD card of 32 GB or more, and erases the whole drive that you choose. Firmware on that drive stays. The drivers on the stick are the ones that run on the TaishanPi 4M, but these steps have not been done on a ROCK 5 yet.
+   - You need a USB stick of 16 GB or more and an ARM64 ISO of Windows 11, version 24H2 or later.
+   - Download `woa-rk3588-installer-<version>.img.xz` from the [woa-rockchip release page](https://github.com/gahingwoo/woa-rockchip/releases/latest) and write it to the stick with [balenaEtcher](https://etcher.balena.io/). This erases the stick.
+   - Plug the stick in again and copy `sources\install.wim` from the ISO to the drive `WINDOWS`.
+   - Put the stick into a USB 3 port of the board. Press Esc at power-on and choose the stick in Boot Manager.
+   - Choose the edition of Windows and the target drive, check them, then type `ERASE`. When it says `DONE`, type `wpeutil shutdown`, take the stick out and switch the board on again.
+
+   Every step in detail, and what to do when something goes wrong: [Install Windows on an RK3588 board](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/install-rk3588.md).
+
+3. **Install the drivers.** The recommended way is Rockchip Tools, a program with a window:
+   - Turn Secure Boot off in the firmware setup and connect the board to a network. If Windows has no driver for the Ethernet port of the ROCK 5B, 5B+ or 5 ITX, use a USB network adapter first.
+   - On the board, open the [Rockchip Tools download page](https://github.com/gahingwoo/rockchip-tools/releases/latest), download `rockchip-tools-<version>-windows-arm64-setup.exe` and run it.
+   - Open Rockchip Tools. The "Overview" page says whether the GPU and the video decoder of the board have a driver. If it shows "Turn on test signing", choose that first and restart; the program opens again. Then choose "Install the drivers" and "Restart Windows".
+
+   ![The overview page of Rockchip Tools: the GPU and the video decoder have no driver yet, below is the button "Install the drivers"](/img/common/other-system/windows-uefi/rockchip-tools-install-en.webp)
+
+   The overview page of Rockchip Tools. Taken on a TaishanPi 4M, not on a ROCK 5.
+
+4. **Check the result.** Device Manager should show "Rockchip RK3588 Mali-G610 (WDDM)" under Display adapters.
+5. **Report the result.** Send a [board report](https://github.com/gahingwoo/wddm-mali/issues/new?template=board_report.yml).
+
+To update the drivers later, open the "Updates" page of Rockchip Tools, choose "Check now", then "Update all", and restart Windows.
+
+## Without flashing
+
+If the board already runs Windows 11 with another UEFI firmware, you can keep that firmware and install only the drivers for the GPU, the video decoder and USB 2.0. When the firmware has no GPU, the "Overview" page of Rockchip Tools shows "Graphics and video without flashing". Choose "Set up", then restart.
+
+This way, too, has been run on the TaishanPi 4M only, with edk2-rk3588 firmware that had the GPU and the video decoder turned off. It has limits:
+
+- The GPU stays at 297 MHz, and 3D runs at about half the speed. The video decoder takes H.264, HEVC and AV1. There is no NPU.
+- Nothing measures the temperature of the GPU, and nothing stops the chip when it gets too hot. A heatsink is a must.
+- Hibernation and fast startup are turned off and have to stay off.
+- USB 1.1 keyboards and mice do not work on the USB 2.0 ports. Connect them to a USB 3 port.
+
+## Drivers from the command line
+
+If you do not use Rockchip Tools, first read [how to install the drivers on another RK3588 board](https://github.com/gahingwoo/wddm-mali/blob/main/docs/RK3588-OTHER-BOARDS.md). Download the [latest woa-rockchip driver package](https://github.com/gahingwoo/woa-rockchip/releases/latest) (`rockchip-drivers-arm64-<version>.zip`) and unpack it. In that folder, in a Command Prompt opened as administrator, run:
+
+```batch
+install.cmd /online rk3588
+shutdown /r /t 0
+```
+
+Without flashing, the first line is `install.cmd /online rk3588 /gputable`: see [a firmware without the GPU](https://github.com/gahingwoo/woa-rockchip/blob/main/tools/rk3576-drivers/README.md#a-firmware-without-the-gpu).
+
+## Recovery
+
+- The screen stays black after the drivers are installed: turn the graphics driver off as described in [If the screen stays black](https://github.com/gahingwoo/wddm-mali/blob/main/docs/RK3588-OTHER-BOARDS.md#6-if-the-screen-stays-black).
+- Without flashing, when Windows shows no picture after the setup: switch the power off and on until Automatic Repair opens, and delete `Windows\System32\acpitabl.dat` in its command prompt.
+- There is no picture even before Windows starts: write your old firmware back.

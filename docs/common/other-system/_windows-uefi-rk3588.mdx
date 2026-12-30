@@ -1,0 +1,154 @@
+下面的社区项目为 RK3588 和 RK3588S 开发板提供 UEFI 固件和 ARM64 版 Windows 11 的驱动。
+
+:::note
+这些是第三方社区项目，不是 Radxa 官方支持的系统。问题请提交到对应的项目仓库，不要提交给 Radxa。
+:::
+
+:::caution 尚未在 ROCK 5 上测试
+项目作者在另一块 RK3588 开发板 TaishanPi 4M（立创泰山派 4M）上运行同一份代码编译的固件和同样的驱动。这些驱动是为 RK3588 芯片本身编写的，所以理论上也适用于 ROCK 5，但**还没有在任何 ROCK 5 上运行过**。本页的“有驱动”表示芯片里有这个部件，也有对应的驱动，不表示已经在 ROCK 5 上验证可用。
+
+欢迎参与测试。不管结果如何，都请填写一份简短的[板子报告](https://github.com/gahingwoo/wddm-mali/issues/new?template=board_report.yml)（需要 GitHub 账号，不用附日志）。
+:::
+
+## 项目
+
+| 项目                                                              | 内容                                                      |
+| ----------------------------------------------------------------- | --------------------------------------------------------- |
+| [edk2-rk3588](https://github.com/gahingwoo/edk2-rk3588)           | RK3588 和 RK3588S 开发板的 UEFI 固件                      |
+| [woa-rockchip](https://github.com/gahingwoo/woa-rockchip)         | Rockchip 开发板的 Windows on Arm 驱动包，包含下面两个驱动 |
+| [wddm-mali](https://github.com/gahingwoo/wddm-mali)               | Mali GPU 的 Windows 显卡驱动，RK3588 上是 Mali-G610       |
+| [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu) | RK3588 和 RK3576 的 Windows NPU 驱动                      |
+| [rockchip-tools](https://github.com/gahingwoo/rockchip-tools)     | 图形界面程序，在 Windows 里安装、更新驱动，查看温度和负载 |
+
+## 有哪些驱动
+
+ROCK 5A、5B、5B+ 和 5 ITX 都有下面四种驱动，这几块板子之间没有差别：
+
+| 部件            | 驱动   | 说明                                                                                                                                                                                                      |
+| --------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GPU             | 有驱动 | Direct3D 10 和 11（功能级别最高 10_1）、OpenGL 最高 3.1、Vulkan 1.4，以及 ARM64 程序的 OpenCL。不支持 Direct3D 12。[哪些程序能运行](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/3d.zh-CN.md) |
+| 视频解码（VPU） | 有驱动 | H.264、HEVC、VP9 和 AV1，在 TaishanPi 4M 上用 Edge、Chrome 和 ffmpeg 测试过。10 位视频默认关闭。[视频播放](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/video.zh-CN.md)                       |
+| NPU             | 有驱动 | 只能运行语言模型，见 [NPU](#npu)                                                                                                                                                                          |
+| USB 2.0 接口    | 有驱动 | 需要 Windows 11 24H2 或更新版本                                                                                                                                                                           |
+
+Vulkan 1.4 怎样打开或关闭，见 [RK3588 上的 Vulkan](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/3d.zh-CN.md#rk3588-上的-vulkan)。它没有通过一致性测试，DXVK 和大多数 Vulkan 游戏不能运行。Vulkan 也只在 TaishanPi 4M 上运行过。
+
+视频编码（H.264、HEVC）还是实验性功能，只在 TaishanPi 4M 上用 ffmpeg 测试过，ROCK 5 使用的 `rk3588` 驱动列表不安装它。
+
+![TaishanPi 4M 上的 Windows 11：Edge 播放 4K H.264 视频，任务管理器显示 Mali-G610 GPU 和 NPU](/img/common/other-system/windows-uefi/tspi4m-video-decoder.webp)
+
+截图来自 TaishanPi 4M，不是 ROCK 5。图片来自 woa-rockchip 项目。影片：[Big Buck Bunny](https://www.bigbuckbunny.org)，(c) Blender Foundation，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。
+
+其他部件：
+
+| 部件               | ROCK 5A                                                                                       | ROCK 5B、5B+、5 ITX                                   |
+| ------------------ | --------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 以太网             | 安装 U 盘自带，或 [worproject 的驱动](https://github.com/worproject/Rockchip-Windows-Drivers) | Windows 没有自带驱动时，安装网卡芯片厂商的 ARM64 驱动 |
+| USB 3              | Windows 自带驱动                                                                              | Windows 自带驱动                                      |
+| SATA               | 不能使用，见下方提示                                                                          | 不能使用，见下方提示                                  |
+| microSD 卡、eMMC   | 安装 U 盘自带，或 worproject 的驱动                                                           | 安装 U 盘自带，或 worproject 的驱动                   |
+| 耳机接口（ES8316） | 没有驱动                                                                                      | 没有驱动                                              |
+| HDMI 音频          | 固件没有提供                                                                                  | 固件没有提供                                          |
+| NVMe               | 社区编写的驱动，见下方提示                                                                    | 社区编写的驱动，见下方提示                            |
+
+:::warning NVMe
+NVMe 驱动是社区自己写的，不保证稳定。Windows 自带的 NVMe 驱动在 RK3588 上可能会卡死，所以用它代替。重要文件请另外备份。有问题请到仓库[开 issue](https://github.com/gahingwoo/woa-rockchip/issues)。
+
+步骤概览里的安装 U 盘会装上这个驱动。在已有的 Windows 里安装驱动时，不包含它。它只在 TaishanPi 4M 上测试过，还没有在 ROCK 5 上运行过。
+:::
+
+:::warning SATA
+SATA 硬盘目前在 RK3588 的 Windows 上不能使用，ROCK 5 ITX 的 SATA 接口也一样。worproject 的状态表写明，Windows 自带的 SATA 驱动会让系统在启动时卡死。安装 U 盘会关闭这个驱动；在其他 Windows 里，请在启动前拔下 SATA 硬盘。不要把 Windows 安装到 SATA 硬盘上。
+:::
+
+## NPU
+
+[edk2-rk3588 的正式版固件](https://github.com/gahingwoo/edk2-rk3588/releases/latest)在 ROCK 5A、5B、5B+ 和 5 ITX 上都默认打开 NPU，频率为 750 MHz。固件设置里可以选择 1 GHz，NPU 电压会从 800 mV 升到 850 mV。
+
+- 可以做什么：用 [charsiu](https://github.com/gahingwoo/charsiu) 运行语言模型。[安装和使用方法](https://github.com/gahingwoo/woa-rockchip-npu/blob/main/docs/zh-CN/use.md)。
+- Windows 11 24H2 或更新版本使用 MCDM 驱动：Windows 把 NPU 列为单独的设备，任务管理器显示三个核心各自的负载。这是在 TaishanPi 4M 上看到的。
+- 不能做什么：Copilot、DirectML 和 Windows ML 都不能使用这个 NPU。
+
+![TaishanPi 4M 的任务管理器显示 RK3588 NPU 三个核心的负载，右侧的 Charsiu Desktop 正在回答问题](/img/common/other-system/windows-uefi/tspi4m-npu.webp)
+
+在 TaishanPi 4M 上截取，不是 ROCK 5。NPU 正在运行 Llama 3.2 1B，使用的是 charsiu 的开发版。图片来自 woa-rockchip-npu 项目。
+
+## 准备工作
+
+- 备份板子上所有存储设备里的数据。写入固件和安装 Windows 会清除目标盘。
+- 先确认自己能把原来的固件写回去：保存好原来的固件镜像，并了解板子怎样进入 Maskrom 模式。下面的表格里有对应的 Radxa 文档。
+- 固件和驱动包都不包含 Windows。请自己准备 ARM64 版 Windows 11 镜像和有效的许可证，建议 24H2 或更新版本；作者主要在 26H2 上测试。
+- 安装散热片。固件会让 Windows 在 105 °C 时关机，芯片到 110 °C 时复位。
+
+## 固件镜像
+
+:::danger
+只使用自己板子的镜像。不同板子的电压和引脚可能不同，用错镜像可能损坏板子。
+
+edk2-rk3588 提供 ROCK 5A、5B、5B+ 和 5 ITX 的镜像。ROCK 5 系列的其他型号（例如 ROCK 5C、5T 和 5 ITX+）没有镜像，不要用相近型号的镜像代替。
+:::
+
+{props.children}
+
+打开发布页，在文件列表（Assets）里下载自己板子的文件。校验值见 [SHA256SUMS.txt](https://github.com/gahingwoo/edk2-rk3588/releases/latest/download/SHA256SUMS.txt)。
+
+## 步骤概览
+
+详细步骤以各项目的文档为准。
+
+1. **写入固件。** 按 [edk2-rk3588 的刷写说明](https://github.com/gahingwoo/edk2-rk3588/blob/master/docs/boards.zh-CN.md)把镜像写入 SPI NOR、microSD 卡或 eMMC。其他存储设备上不能留有 U-Boot，否则板子可能先启动它。GPU、视频解码和 NPU 在固件里默认打开，不用改设置。不想刷写固件时，可以跳过这一步，见[不刷写固件](#不刷写固件)。
+
+2. **安装 Windows 11。** 板子上已经有 Windows 11 24H2 或更新版本时，跳过这一步。否则用 woa-rockchip 的安装 U 盘，把 Windows 装到 NVMe 硬盘、eMMC 或 microSD 卡（32 GB 或更大）。安装会清空所选的整块盘；如果固件也在这块盘上，固件会保留。U 盘里的驱动就是在 TaishanPi 4M 上运行的那些，但这些安装步骤还没有在 ROCK 5 上做过。
+   - 准备一个 16 GB 或更大的 U 盘，以及 ARM64 版 Windows 11 的 ISO（24H2 或更新版本）。
+   - 从 [woa-rockchip 发布页](https://github.com/gahingwoo/woa-rockchip/releases/latest)下载 `woa-rk3588-installer-<version>.img.xz`，用 [balenaEtcher](https://etcher.balena.io/) 写入 U 盘。U 盘里原有的内容会被清除。
+   - 重新插入 U 盘，把 ISO 里的 `sources\install.wim` 复制到 `WINDOWS` 盘。
+   - 把 U 盘插到板子的 USB 3 接口，开机时按 Esc，在 Boot Manager 中选择 U 盘。
+   - 按提示选择 Windows 版本和目标盘，核对后输入 `ERASE`。显示 `DONE` 后，输入 `wpeutil shutdown`，拔掉 U 盘，再重新开机。
+
+   每一步的说明和常见问题，见[在 RK3588 板子上安装 Windows](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/install-rk3588.zh-CN.md)。
+
+3. **安装驱动。** 推荐使用图形界面程序 Rockchip Tools：
+   - 在固件设置中关闭 Secure Boot，并让板子联网。ROCK 5B、5B+ 和 5 ITX 的网口在 Windows 里没有驱动时，可以先用 USB 网卡。
+   - 在板子上打开 [Rockchip Tools 下载页](https://github.com/gahingwoo/rockchip-tools/releases/latest)，下载并运行 `rockchip-tools-<version>-windows-arm64-setup.exe`。
+   - 打开 Rockchip Tools。“概览”页会显示这块板子的显卡和视频解码器有没有驱动。如果页面上显示“打开测试签名”，先点击它并重启，程序会再次打开。然后点击“安装驱动”，再点击“重启 Windows”。
+
+   ![Rockchip Tools 的概览页，显示显卡和视频解码器还没有驱动，下面是“安装驱动”按钮](/img/common/other-system/windows-uefi/rockchip-tools-install.webp)
+
+   Rockchip Tools 的概览页。在 TaishanPi 4M 上截取，不是 ROCK 5。
+
+4. **检查结果。** 设备管理器的“显示适配器”中应显示 “Rockchip RK3588 Mali-G610 (WDDM)”。
+5. **反馈结果。** 填写[板子报告](https://github.com/gahingwoo/wddm-mali/issues/new?template=board_report.yml)。
+
+以后更新驱动：打开 Rockchip Tools 的“更新”页，点击“立即检查”，再点击“全部更新”，然后重启 Windows。
+
+## 不刷写固件
+
+如果板子已经用另一种 UEFI 固件运行 Windows 11，可以先不刷写固件，只安装 GPU、视频解码和 USB 2.0 的驱动。固件里没有 GPU 时，Rockchip Tools 的“概览”页会显示“不用刷固件的显卡和视频”，点击“开始设置”，然后重启。
+
+![Rockchip Tools 的卡片“不用刷固件的显卡和视频”和“开始设置”按钮](/img/common/other-system/windows-uefi/rockchip-tools-no-flash.webp)
+
+在 TaishanPi 4M 上截取，不是 ROCK 5。
+
+这种方式也只在 TaishanPi 4M 上运行过，当时用的是关闭了 GPU 和视频解码的 edk2-rk3588 固件。它有这些限制：
+
+- GPU 停在 297 MHz，3D 速度大约是一半。视频解码支持 H.264、HEVC 和 AV1。没有 NPU。
+- 不测量 GPU 温度，芯片过热时也不会自动停下。必须安装散热片。
+- 休眠和快速启动会被关闭，以后也要保持关闭。
+- USB 2.0 接口上不能使用 USB 1.1 的键盘和鼠标，请把它们接到 USB 3 接口。
+
+## 用命令行安装驱动
+
+不使用 Rockchip Tools 时，先阅读[在其他 RK3588 板子上安装驱动](https://github.com/gahingwoo/wddm-mali/blob/main/docs/RK3588-OTHER-BOARDS.zh-CN.md)。下载 [woa-rockchip 最新的驱动包](https://github.com/gahingwoo/woa-rockchip/releases/latest)（`rockchip-drivers-arm64-<version>.zip`）并解压，在该目录里打开管理员命令提示符，运行：
+
+```batch
+install.cmd /online rk3588
+shutdown /r /t 0
+```
+
+不刷写固件时，第一行改为 `install.cmd /online rk3588 /gputable`，见[固件里没有 GPU 时的说明](https://github.com/gahingwoo/woa-rockchip/blob/main/tools/rk3576-drivers/README.zh-CN.md#固件里没有-gpu)。
+
+## 恢复
+
+- 安装驱动后一直黑屏：按[黑屏时的处理方法](https://github.com/gahingwoo/wddm-mali/blob/main/docs/RK3588-OTHER-BOARDS.zh-CN.md#6-一直黑屏怎么办)停用显卡驱动。
+- 不刷写固件、安装后 Windows 没有画面：反复断电再开机，直到出现“自动修复”，在命令提示符里删除 `Windows\System32\acpitabl.dat`。
+- 启动 Windows 之前就没有画面：把原来的固件写回去。
