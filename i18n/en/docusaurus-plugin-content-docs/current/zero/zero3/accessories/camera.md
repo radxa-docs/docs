@@ -40,7 +40,9 @@ Confirm and reboot to take effect.
 Hardware connections are as follows:
 
 :::tip
-Please pay attention to the direction of the interface of the camera cable!
+Use the photo below to check the camera ribbon cable orientation.
+
+On the ZERO 3W, disconnect power and gently release the latch on the board's CSI connector before inserting or removing the camera ribbon cable. To install the cable, insert it straight and fully, then gently close both ends of the latch. If you feel resistance, stop and check that the cable is aligned and fully seated. Do not force the cable or the latch.
 :::
 
 ![zero3w camera2](/img/zero/zero3/zero3w-camera2.webp)
