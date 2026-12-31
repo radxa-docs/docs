@@ -242,5 +242,9 @@
   "logo.alt": {
     "message": "Radxa",
     "description": "The alt text of navbar logo"
+  },
+  "item.label.机器人控制器": {
+    "message": "Robotics Controllers",
+    "description": "Navbar item with label 机器人控制器"
   }
 }
