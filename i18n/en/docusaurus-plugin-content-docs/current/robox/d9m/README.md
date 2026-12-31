@@ -12,9 +12,12 @@ Its interfaces include GMSL2 cameras, Gigabit Ethernet, four 100MbE Ethernet por
 
 ## Product Appearance
 
+| View                 | View                | View                |
+| :------------------- | :------------------ | :------------------ |
+| RoboX D9M front view | RoboX D9M side view | RoboX D9M rear view |
+
 <div style={{textAlign: 'center'}}>
   <img src="/robox/d9m/product.webp" style={{width: '100%', maxWidth: '1200px'}} />
-  <p>From left to right: RoboX D9M front view, RoboX D9M side view, and RoboX D9M rear view.</p>
 </div>
 
 ## Specifications
@@ -38,7 +41,7 @@ Its interfaces include GMSL2 cameras, Gigabit Ethernet, four 100MbE Ethernet por
 | Industrial I/O        | 1× RS485. 6× CAN FD                                                                          |
 | Buttons               | EDL, AP reset, SAF reset, and SEC reset buttons                                              |
 | Other                 | EDL, IMU, UWB, and GNSS connectors. 2× fan connectors. AP / SAF / SEC debug UARTs            |
-| Power                 | XT60, 12–48 V DC input, 24 V recommended                                                     |
+| Power                 | XT60, 14–48 V DC input, 24 V recommended                                                     |
 | Operating temperature | −40 °C to 85 °C                                                                              |
 | Dimensions            | 100 mm × 100 mm                                                                              |
 
@@ -56,7 +59,7 @@ Its interfaces include GMSL2 cameras, Gigabit Ethernet, four 100MbE Ethernet por
 | 10  | 1GbE RJ45                                     | 11  | 4x 100MbE RJ45<br/>- Supports EtherCAT communication                  | 12  | SAF reset button                        |
 | 13  | RTC reset button                              | 14  | AP reset button                                                       | 15  | EDL button                              |
 | 16  | M.2 B Key slot                                | 17  | Nano-SIM slot                                                         | 18  | Wi-Fi 6 / Bluetooth 5 antenna connector |
-| 19  | Wi-Fi 6 / Bluetooth 5 module                  | 20  | XT60 power connector<br/>- 12–48 V DC input, 24 V recommended         | 21  | IMU connector                           |
+| 19  | Wi-Fi 6 / Bluetooth 5 module                  | 20  | XT60 power connector<br/>- 14–48 V DC input, 24 V recommended         | 21  | IMU connector                           |
 | 22  | Fan connector<br/>- AI accelerator cooling    | 23  | SAF debug UART                                                        | 24  | SEC debug UART                          |
 | 25  | EDL connector                                 | 26  | LVDS backlight power connector                                        | 27  | LVDS display connector                  |
 | 28  | 2× USB 2.0 Type-A                             | 29  | GNSS connector                                                        | 30  | UWB connector                           |

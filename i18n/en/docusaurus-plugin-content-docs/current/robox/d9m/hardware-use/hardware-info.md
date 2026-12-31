@@ -25,7 +25,7 @@ title: Hardware Information
 | 10  | 1GbE RJ45                                     | 11  | 4x 100MbE RJ45<br/>- Supports EtherCAT                                | 12  | SAF reset button                           |
 | 13  | RTC reset button                              | 14  | AP reset button                                                       | 15  | EDL button                                 |
 | 16  | M.2 B Key slot                                | 17  | Nano-SIM slot                                                         | 18  | Wi-Fi 6 & BT 5 antenna connector           |
-| 19  | Wi-Fi 6 & BT 5 module                         | 20  | XT60 power connector<br/>- 12–48V DC input, 24V recommended           | 21  | IMU connector                              |
+| 19  | Wi-Fi 6 & BT 5 module                         | 20  | XT60 power connector<br/>- 14–48V DC input, 24V recommended           | 21  | IMU connector                              |
 | 22  | Fan connector<br/>- AI accelerator cooling    | 23  | SAF debug UART                                                        | 24  | SEC debug UART                             |
 | 25  | EDL connector                                 | 26  | LVDS backlight power connector                                        | 27  | LVDS display connector                     |
 | 28  | 2x USB 2.0 Type-A                             | 29  | GNSS connector                                                        | 30  | UWB connector                              |

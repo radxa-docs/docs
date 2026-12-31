@@ -15,7 +15,7 @@ chmod +x build.sh
 ./build.sh
 ```
 
-脚本会安装编译依赖、同步 RoboX D9M 相关源码，并编译 `d9390` 目标系统。
+脚本会安装编译依赖、同步 RoboX D9M 相关源码，并编译 `radxa_robox_d9m` 目标系统。
 
 核心编译命令如下：
 
@@ -24,7 +24,7 @@ chmod +x build.sh
 ./build_sdk.sh
 ```
 
-编译完成后，请在输出目录中找到 `global.pac`，并将它复制到用于烧录的电脑。也可以直接下载[预编译系统镜像（global.pac.xz）](https://dl.radxa.com/robox/d9m/images/global.pac.xz)。
+编译完成后，请将 `out/images_radxa_robox_d9m/images/global.pac` 复制到用于烧录的电脑。也可以直接下载[预编译系统镜像（global.pac.xz）](https://dl.radxa.com/robox/d9m/images/global.pac.xz)。
 
 烧录工具可从 [sddownload Releases](https://github.com/radxa/sddownload/releases) 下载。
 

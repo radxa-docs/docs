@@ -19,13 +19,13 @@ This tutorial helps you get started with the Radxa RoboX D9M.
 Prepare the following hardware:
 
 - Board: Radxa RoboX D9M
-- Power supply: XT60 power adapter, 12–48 V DC input, 24 V recommended
+- Power supply: XT60 power adapter, 14–48 V DC input, 24 V recommended
 - System image: `global.pac.xz`
 - Flashing tool: `sddownload`
 - Cables: dual USB-A cable and USB-to-TTL serial cable
 
 :::warning Power supply
-Make sure the input voltage is within 12–48 V DC and that the polarity is correct. A 24 V power supply is recommended.
+Make sure the input voltage is within 14–48 V DC and that the polarity is correct. A 24 V power supply is recommended.
 :::
 
 ## Install the System
@@ -44,7 +44,7 @@ Place `global.pac` and `sddownload` in the same directory before flashing. If th
 
 1. Connect the board to the computer with a dual USB-A cable.
 2. Press and hold the EDL button on the back of the board before applying power.
-3. Connect the 12–48 V power supply to the XT60 connector.
+3. Connect the 14–48 V power supply to the XT60 connector.
 4. Release the EDL button.
 
 <div style={{ textAlign: "center" }}>

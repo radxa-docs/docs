@@ -22,13 +22,13 @@ import UART_DEBUG from '../../../common/radxa-os/system-config/\_uart_debug.mdx'
 您需要提前准备以下硬件设备：
 
 - 主板：瑞莎 RoboX D9M
-- 供电：XT60 电源适配器，支持 12–48 V DC 输入，推荐 24 V
+- 供电：XT60 电源适配器，支持 14–48 V DC 输入，推荐 24 V
 - 系统镜像：`global.pac.xz`
 - 烧录工具：`sddownload`
 - 数据线：双头 USB-A 数据线和 USB 转 TTL 串口数据线
 
 :::warning 供电提醒
-请确认电源电压处于 12–48 V DC 范围内，并确认正负极连接正确。推荐使用 24 V 电源。
+请确认电源电压处于 14–48 V DC 范围内，并确认正负极连接正确。推荐使用 24 V 电源。
 :::
 
 ## 安装系统
