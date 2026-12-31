@@ -24,7 +24,7 @@ ROCK 4D 可以使用社区项目 [edk2-rk3576](https://github.com/gahingwoo/edk2
 
 ## Windows 下可用的功能
 
-以下状态来自 woa-rockchip README 的状态表和 edk2-rk3576 的 ROCK 4D 说明，均为在一块 ROCK 4D 上运行 Windows 11 23H2 的结果。固件最低需要 0.5.0，建议使用[最新版本](https://github.com/gahingwoo/edk2-rk3576/releases/latest)。
+以下状态来自 woa-rockchip README 的状态表和 edk2-rk3576 的 ROCK 4D 说明，均为在一块 ROCK 4D 上运行 Windows 11 23H2 的结果。请使用[最新版本的固件](https://github.com/gahingwoo/edk2-rk3576/releases/latest)。
 
 | 功能                                      | 状态                                                                      |
 | ----------------------------------------- | ------------------------------------------------------------------------- |
@@ -41,7 +41,7 @@ ROCK 4D 可以使用社区项目 [edk2-rk3576](https://github.com/gahingwoo/edk2
 | UFS                                       | 不可用，没有驱动                                                          |
 
 :::caution
-请使用[驱动包 0.8.1](https://github.com/gahingwoo/woa-rockchip/releases/tag/0.8.1) 或更新版本，它修复了 0.7.0 和 0.8.0 中 GPU 驱动的安全问题。更新已安装的 Windows：解压驱动包，以管理员身份运行 `install.cmd /online rock4d`，然后重启。
+请使用[最新的驱动包](https://github.com/gahingwoo/woa-rockchip/releases/latest)，早期版本的 GPU 驱动有安全问题。更新已安装的 Windows：在板子上安装 [Rockchip Tools](https://github.com/gahingwoo/rockchip-tools/releases/latest)，打开“更新”页，点击“立即检查”，再点击“全部更新”，然后重启。
 :::
 
 ![Windows 任务管理器中的 Mali-G52 GPU 和 RK3576 监视器](/img/rock4/4d/windows-gpu-task-manager.webp)
@@ -56,7 +56,7 @@ NPU 驱动运行 Llama 3.2 1B。图片来自 woa-rockchip 项目（github.com/ga
 
 - ROCK 4D、一块 NVMe SSD、USB 键盘和 HDMI 显示器。
 - 一张 16 GB 或更大的 microSD 卡，或者一个 NVMe SSD 的 USB 硬盘盒。
-- [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases/latest) 0.4.0 或更新版本。更早的版本在 Windows 和 Linux 上写入 microSD 卡或 NVMe SSD 时可能失败。
+- 最新版的 [Maskrom Studio](https://github.com/gahingwoo/maskrom-studio/releases/latest)。
 - 一台 Linux 或 macOS 电脑，用于写入固件（第 1、2 步）。目前还不能在 Windows 电脑上通过 MaskROM 写入 ROCK 4D。第 3 步也可以在 Windows 上完成。
 - 一根 USB-A 转 USB-A 数据线（ROCK 4D 的 USB-C 口只供电）。
 - Windows 11 23H2 ARM64 ISO 和有效的许可证。获取方法见 Maskrom Studio 的 [Windows 镜像说明](https://github.com/gahingwoo/maskrom-studio/blob/main/docs/zh-CN/windows-image.md)。
@@ -64,7 +64,7 @@ NPU 驱动运行 Llama 3.2 1B。图片来自 woa-rockchip 项目（github.com/ga
 ## 步骤
 
 1. 进入 MaskROM 模式：用 USB-A 转 USB-A 数据线连接 ROCK 4D 上方的 USB 3.0 口和电脑，按住 MaskROM 按键的同时接通电源。电脑上会出现 USB 设备 `2207:350e`。
-2. 写入 UEFI 固件：在 Maskrom Studio 中选择 Radxa ROCK 4D，再选择“安装或更新启动固件”。也可以使用浏览器工具 [flash.gahingwoo.com](https://flash.gahingwoo.com/)（Linux 或 macOS 上的 Chrome 或 Edge），或从 [edk2-rk3576 Releases](https://github.com/gahingwoo/edk2-rk3576/releases/latest) 下载 `ROCK4D-spi-edk2-<version>.img`，用 `rkdeveloptool wl 0` 写入。Windows 需要 0.5.0 或更新的固件。
+2. 写入 UEFI 固件：在 Maskrom Studio 中选择 Radxa ROCK 4D，再选择“安装或更新启动固件”。也可以使用浏览器工具 [flash.gahingwoo.com](https://flash.gahingwoo.com/)（Linux 或 macOS 上的 Chrome 或 Edge），或从 [edk2-rk3576 Releases](https://github.com/gahingwoo/edk2-rk3576/releases/latest) 下载 `ROCK4D-spi-edk2-<version>.img`，用 `rkdeveloptool wl 0` 写入。
 3. 写入 Windows：把 microSD 卡插入电脑，在 Maskrom Studio 的简单模式中选择 Radxa ROCK 4D、“安装 Windows”和 Windows 镜像。它会加入驱动包并写入 microSD 卡，不会改动 SPI NOR。
 
    ![Maskrom Studio 中选择开发板](/img/rock4/4d/windows-maskrom-studio-board.webp)
@@ -84,7 +84,7 @@ NPU 驱动运行 Llama 3.2 1B。图片来自 woa-rockchip 项目（github.com/ga
 
 ## Windows 与 Armbian
 
-Maskrom Studio 可以在写入 Windows 的同时，把 Armbian 写入 microSD 卡（这一组合目前只在 CI 中测试过）：使用高级模式，并把 NVMe SSD 装入 USB 硬盘盒。它会先通过 MaskROM 读取开发板，所以需要 Linux 或 macOS 电脑，以及 0.5.0 或更新的固件。Windows 安装完成后再插入 microSD 卡。Armbian 通过固件启动管理器中的 “Armbian (U-Boot)” 启动一次，下次重启回到 UEFI。在 Armbian 中不要运行 `armbian-install` 或 `armbian-config` 的引导加载程序更新，它们可能覆盖 SPI NOR 上的固件。
+Maskrom Studio 可以在写入 Windows 的同时，把 Armbian 写入 microSD 卡（这一组合目前只在 CI 中测试过）：使用高级模式，并把 NVMe SSD 装入 USB 硬盘盒。它会先通过 MaskROM 读取开发板，所以需要 Linux 或 macOS 电脑，以及最新版本的固件。Windows 安装完成后再插入 microSD 卡。Armbian 通过固件启动管理器中的 “Armbian (U-Boot)” 启动一次，下次重启回到 UEFI。在 Armbian 中不要运行 `armbian-install` 或 `armbian-config` 的引导加载程序更新，它们可能覆盖 SPI NOR 上的固件。
 
 ![Maskrom Studio 中选择 Armbian 镜像](/img/rock4/4d/windows-maskrom-studio-armbian.webp)
 
