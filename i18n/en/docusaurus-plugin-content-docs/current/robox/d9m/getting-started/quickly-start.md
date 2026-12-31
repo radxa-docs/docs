@@ -32,13 +32,7 @@ Make sure the input voltage is within 14–48 V DC and that the polarity is corr
 
 Download the `global.pac.xz` system image and the `sddownload` flashing tool from the [Downloads](../download.md) page.
 
-Extract both files. The system image becomes `global.pac`, and the flashing tool becomes the `sddownload` executable.
-
-:::tip
-
-Place `global.pac` and `sddownload` in the same directory before flashing. If they are in different directories, provide their full paths in the flashing command.
-
-:::
+Extract `global.pac.xz` to get `global.pac`. Choose the `sddownload` executable for the operating system and processor architecture of the host computer. Save it alongside `global.pac` without renaming it.
 
 ### Hardware Connection
 
@@ -55,16 +49,30 @@ The board enters system flashing mode after these steps.
 
 ### Flash the System
 
-Open a terminal and enter the directory containing `global.pac` and `sddownload`:
+:::warning Data safety
+Flashing overwrites the existing eMMC data. Check the target device and back up important data before flashing. Do not disconnect the USB cable or power during flashing.
+:::
+
+Open a terminal in that directory (PowerShell on Windows). Run only the commands for your host computer.
+
+**Ubuntu (x64)**
 
 ```bash
-./sddownload --emmc1 ./global.pac
+chmod +x ./sddownload-linux-x64
+sudo ./sddownload-linux-x64 --emmc1 ./global.pac
 ```
 
-If `sddownload` is in your `PATH`, run:
+**macOS (Apple silicon, ARM64)**
 
 ```bash
-sddownload --emmc1 ./global.pac
+chmod +x ./sddownload-macos-arm64
+./sddownload-macos-arm64 --emmc1 ./global.pac
+```
+
+**Windows (x64, PowerShell)**
+
+```powershell
+.\sddownload-windows-x64.exe --emmc1 .\global.pac
 ```
 
 The terminal displays the progress for each partition. Flashing is complete when you see:
@@ -73,10 +81,6 @@ The terminal displays the progress for each partition. Flashing is complete when
 PAC consumed and available CRCs verified: ./global.pac
 Download successfully
 ```
-
-:::warning Data safety
-Flashing overwrites the existing eMMC data. Do not disconnect the USB cable or power during flashing.
-:::
 
 ## Use the System
 
