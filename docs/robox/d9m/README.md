@@ -12,9 +12,9 @@ sidebar_position: 2
 
 ## 产品外观
 
-| 视图           | 视图               | 视图           |
-| :------------- | :----------------- | :------------- |
-| RoboX D9M 正面 | RoboX D9M 立体视图 | RoboX D9M 背面 |
+| 视图           | 视图             | 视图           |
+| :------------- | :--------------- | :------------- |
+| RoboX D9M 正面 | RoboX D9M 侧视图 | RoboX D9M 背面 |
 
 <div style={{textAlign: 'center'}}>
   <img src="/robox/d9m/product.webp" style={{width: '100%', maxWidth: '1200px'}} />
@@ -40,7 +40,7 @@ sidebar_position: 2
 | 工业接口       | 1×RS485；6×CAN FD                                                           |
 | 按键           | EDL、AP 重启、SAF 重启、SEC 重启                                            |
 | 其他           | EDL、IMU、UWB、GNSS 接口；2×风扇接口；AP / SAF / SEC 调试串口               |
-| 供电           | XT60，12–48 V DC 输入，推荐 24 V                                            |
+| 供电           | XT60，14–48 V DC 输入，推荐 24 V                                            |
 | 工作温度       | −40 °C～85 °C                                                               |
 | 尺寸           | 100 mm × 100 mm                                                             |
 
@@ -58,7 +58,7 @@ sidebar_position: 2
 |  10  | 1GbE RJ45                                 |  11  | 4x 100MbE RJ45<br/>- 支持 EtherCAT 通信               |  12  | SAF 重启按键               |
 |  13  | RTC 重启按键                              |  14  | AP 重启按键                                           |  15  | EDL 按键                   |
 |  16  | M.2 B Key 插槽                            |  17  | Nano-SIM 卡槽                                         |  18  | Wi-Fi / Bluetooth 天线接口 |
-|  19  | Wi-Fi / Bluetooth 模组                    |  20  | XT60 电源接口<br/>- 12–48V DC 输入，推荐 24V          |  21  | IMU 接口                   |
+|  19  | Wi-Fi / Bluetooth 模组                    |  20  | XT60 电源接口<br/>- 14–48V DC 输入，推荐 24V          |  21  | IMU 接口                   |
 |  22  | 风扇接口<br/>- 算力卡散热                 |  23  | SAF 调试串口                                          |  24  | SEC 调试串口               |
 |  25  | EDL 接口                                  |  26  | LVDS 背光电源接口                                     |  27  | LVDS 显示接口              |
 |  28  | 2×USB 2.0 Type-A                          |  29  | GNSS 接口                                             |  30  | UWB 接口                   |

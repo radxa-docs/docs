@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Build the System
 
-Build the RoboX D9M system in an Ubuntu build environment with a working network connection.
+We recommend using Ubuntu 24.04 on the host to build the RoboX D9M system. Make sure the host has a working network connection.
 
 ## Run the Build Script
 
@@ -15,7 +15,7 @@ chmod +x build.sh
 ./build.sh
 ```
 
-The script installs dependencies, synchronizes the RoboX D9M source repositories, and builds the `d9390` target system.
+The script installs dependencies, synchronizes the RoboX D9M source repositories, and builds the `radxa_robox_d9m` target system.
 
 The core build commands are:
 
@@ -24,7 +24,7 @@ The core build commands are:
 ./build_sdk.sh
 ```
 
-After the build completes, locate `global.pac` in the output directory and copy it to the computer used for flashing. You can also download the [prebuilt system image (global.pac.xz)](https://dl.radxa.com/robox/d9m/images/global.pac.xz).
+After the build completes, copy `out/images_radxa_robox_d9m/images/global.pac` to the computer used for flashing. You can also download the [prebuilt system image (global.pac.xz)](https://dl.radxa.com/robox/d9m/images/global.pac.xz).
 
 :::warning
 `build.sh` installs many packages through `apt` and creates the `radxa_robox_d9m` source directory. Running it in a fresh Ubuntu build environment is recommended.

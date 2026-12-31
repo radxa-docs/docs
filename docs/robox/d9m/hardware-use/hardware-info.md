@@ -25,7 +25,7 @@ title: 硬件信息
 |  10  | 1GbE RJ45                                 |  11  | 4x 100MbE RJ45<br/>- 支持 EtherCAT 通信               |  12  | SAF 重启按键                           |
 |  13  | RTC 重启按键                              |  14  | AP 重启按键                                           |  15  | EDL 按键                               |
 |  16  | M.2 B Key 插槽                            |  17  | Nano-SIM 卡槽                                         |  18  | Wi-Fi 6 & BT 5 天线接口                |
-|  19  | Wi-Fi 6 & BT 5 模组                       |  20  | XT60 电源接口<br/>- 12–48V DC 输入，推荐 24V          |  21  | IMU 接口                               |
+|  19  | Wi-Fi 6 & BT 5 模组                       |  20  | XT60 电源接口<br/>- 14–48V DC 输入，推荐 24V          |  21  | IMU 接口                               |
 |  22  | 风扇接口<br/>- 算力卡散热                 |  23  | SAF 调试串口                                          |  24  | SEC 调试串口                           |
 |  25  | EDL 接口                                  |  26  | LVDS 背光电源接口                                     |  27  | LVDS 显示接口                          |
 |  28  | 2x USB 2.0 Type-A                         |  29  | GNSS 接口                                             |  30  | UWB 接口                               |
