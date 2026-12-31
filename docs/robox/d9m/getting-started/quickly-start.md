@@ -59,27 +59,33 @@ import UART_DEBUG from '../../../common/radxa-os/system-config/\_uart_debug.mdx'
 烧录会覆盖 eMMC 中已有的数据。请确认设备连接正确，并在操作前备份重要数据。烧录过程中不要断开 USB 数据线或电源。
 :::
 
-在上述目录中打开终端（Windows 使用 PowerShell），仅执行与烧录电脑对应的一组命令。
+在上述目录中打开终端（Windows 使用 PowerShell），选择烧录电脑的操作系统，执行对应的命令。
 
-**Ubuntu（x64）**
+<Tabs queryString="host-os">
+<TabItem value="ubuntu" label="Ubuntu（x64）" default>
 
 ```bash
 chmod +x ./sddownload-linux-x64
 sudo ./sddownload-linux-x64 --emmc1 ./global.pac
 ```
 
-**macOS（Apple 芯片，ARM64）**
+</TabItem>
+<TabItem value="macos" label="macOS（ARM64）">
 
 ```bash
 chmod +x ./sddownload-macos-arm64
 ./sddownload-macos-arm64 --emmc1 ./global.pac
 ```
 
-**Windows（x64，PowerShell）**
+</TabItem>
+<TabItem value="windows" label="Windows（x64）">
 
 ```powershell
 .\sddownload-windows-x64.exe --emmc1 .\global.pac
 ```
+
+</TabItem>
+</Tabs>
 
 烧录过程中，终端会显示各分区的写入进度。出现以下提示表示烧录完成：
 

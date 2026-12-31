@@ -53,27 +53,33 @@ The board enters system flashing mode after these steps.
 Flashing overwrites the existing eMMC data. Check the target device and back up important data before flashing. Do not disconnect the USB cable or power during flashing.
 :::
 
-Open a terminal in that directory (PowerShell on Windows). Run only the commands for your host computer.
+Open a terminal in that directory (PowerShell on Windows). Select the operating system of your host computer and run the commands in that tab.
 
-**Ubuntu (x64)**
+<Tabs queryString="host-os">
+<TabItem value="ubuntu" label="Ubuntu (x64)" default>
 
 ```bash
 chmod +x ./sddownload-linux-x64
 sudo ./sddownload-linux-x64 --emmc1 ./global.pac
 ```
 
-**macOS (Apple silicon, ARM64)**
+</TabItem>
+<TabItem value="macos" label="macOS (ARM64)">
 
 ```bash
 chmod +x ./sddownload-macos-arm64
 ./sddownload-macos-arm64 --emmc1 ./global.pac
 ```
 
-**Windows (x64, PowerShell)**
+</TabItem>
+<TabItem value="windows" label="Windows (x64)">
 
 ```powershell
 .\sddownload-windows-x64.exe --emmc1 .\global.pac
 ```
+
+</TabItem>
+</Tabs>
 
 The terminal displays the progress for each partition. Flashing is complete when you see:
 
