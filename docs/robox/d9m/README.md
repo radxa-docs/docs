@@ -12,12 +12,9 @@ sidebar_position: 2
 
 ## 产品外观
 
-| 视图           | 视图               | 视图           |
-| :------------- | :----------------- | :------------- |
-| RoboX D9M 正面 | RoboX D9M 立体视图 | RoboX D9M 背面 |
-
 <div style={{textAlign: 'center'}}>
   <img src="/robox/d9m/product.webp" style={{width: '100%', maxWidth: '1200px'}} />
+  <p>从左到右：RoboX D9M 正面、RoboX D9M 侧视图、RoboX D9M 背面。</p>
 </div>
 
 ## 产品规格

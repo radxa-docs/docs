@@ -12,12 +12,9 @@ Its interfaces include GMSL2 cameras, Gigabit Ethernet, four 100MbE Ethernet por
 
 ## Product Appearance
 
-| View                 | View                       | View                |
-| :------------------- | :------------------------- | :------------------ |
-| RoboX D9M front view | RoboX D9M perspective view | RoboX D9M rear view |
-
 <div style={{textAlign: 'center'}}>
   <img src="/robox/d9m/product.webp" style={{width: '100%', maxWidth: '1200px'}} />
+  <p>From left to right: RoboX D9M front view, RoboX D9M side view, and RoboX D9M rear view.</p>
 </div>
 
 ## Specifications
