@@ -64,7 +64,9 @@ Supports standard 3.5mm headset (with microphone)
 
 ## RTC
 
-Connects to RTC battery， Battery Mode for CM5 IO is CR1220
+The RTC circuit is located on the carrier board; the CM5 module itself does not include the RTC chip or battery. On the CM5 IO Board, the RTC chip is HYM8563TS and the battery is CR1220. See [page 14 of the CM5 IO V2.2 schematic](https://dl.radxa.com/cm5/v2200/radxa_cm5_io_v2200_schematic.pdf#page=14) for the relevant circuit.
+
+If you use a custom carrier board, you must design the RTC chip, battery holder, and related circuit yourself. Do not assume that the RTC function is available from the CM5 module connector alone.
 
 ## 40 PIN GPIO
 

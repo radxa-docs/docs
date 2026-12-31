@@ -64,7 +64,9 @@ sidebar_position: 4
 
 ## RTC
 
-连接 RTC 电池, CM5 载板使用的 RTC 电池型号：CR1220
+RTC 电路位于载板上，CM5 模组本身不包含 RTC 芯片或电池。使用 CM5 IO Board 时，RTC 芯片为 HYM8563TS，电池型号为 CR1220，相关电路可参考 [CM5 IO V2.2 原理图第 14 页](https://dl.radxa.com/cm5/v2200/radxa_cm5_io_v2200_schematic.pdf#page=14)。
+
+如果使用自研载板，需要自行设计 RTC 芯片、电池座及相关电路，不能仅依据 CM5 模组连接器引脚直接使用 RTC 功能。
 
 ## 40 PIN GPIO
 
