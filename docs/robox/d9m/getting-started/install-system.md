@@ -8,13 +8,7 @@ sidebar_position: 3
 
 请先从[资源汇总下载](../download.md)页面下载 `global.pac.xz` 系统镜像和 `sddownload` 烧录工具。
 
-下载完成后，请分别解压系统镜像和烧录工具。系统镜像解压后得到 `global.pac` 文件，烧录工具解压后得到 `sddownload` 可执行文件。
-
-:::tip
-
-建议将 `global.pac` 和 `sddownload` 放在同一目录中，然后在该目录执行烧录命令。如果两个文件位于不同目录，请在线刷系统时在命令中分别填写它们的完整路径。
-
-:::
+解压 `global.pac.xz` 得到 `global.pac`。请选用与烧录电脑的操作系统和处理器架构匹配的 `sddownload` 可执行文件，保留原文件名，并将其与 `global.pac` 放在同一目录下。
 
 ## 硬件连接
 
@@ -31,17 +25,37 @@ sidebar_position: 3
 
 ## 线刷系统
 
-打开终端，进入 `global.pac` 和 `sddownload` 所在目录，执行：
+:::warning 数据安全
+烧录会覆盖 eMMC 中已有的数据。请确认设备连接正确，并在操作前备份重要数据。烧录过程中不要断开 USB 数据线或电源。
+:::
+
+在上述目录中打开终端（Windows 使用 PowerShell），选择烧录电脑的操作系统，执行对应的命令。
+
+<Tabs queryString="host-os">
+<TabItem value="ubuntu" label="Ubuntu（x64）" default>
 
 ```bash
-./sddownload --emmc1 ./global.pac
+chmod +x ./sddownload-linux-x64
+sudo ./sddownload-linux-x64 --emmc1 ./global.pac
 ```
 
-如果 `sddownload` 已加入系统 `PATH`，可以执行：
+</TabItem>
+<TabItem value="macos" label="macOS（ARM64）">
 
 ```bash
-sddownload --emmc1 ./global.pac
+chmod +x ./sddownload-macos-arm64
+./sddownload-macos-arm64 --emmc1 ./global.pac
 ```
+
+</TabItem>
+<TabItem value="windows" label="Windows（x64）">
+
+```powershell
+.\sddownload-windows-x64.exe --emmc1 .\global.pac
+```
+
+</TabItem>
+</Tabs>
 
 烧录过程中，终端会显示各分区的写入进度。出现以下提示表示烧录完成：
 
@@ -49,7 +63,3 @@ sddownload --emmc1 ./global.pac
 PAC consumed and available CRCs verified: ./global.pac
 Download successfully
 ```
-
-:::warning 数据安全
-烧录会覆盖 eMMC 中已有的数据。请确认设备连接正确，并在操作前备份重要数据。烧录过程中不要断开 USB 数据线或电源。
-:::
