@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Build the System
 
-Build the RoboX D9M system in an Ubuntu build environment with a working network connection.
+We recommend using Ubuntu 24.04 on the host to build the RoboX D9M system. Make sure the host has a working network connection.
 
 ## Run the Build Script
 

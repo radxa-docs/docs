@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # 系统编译
 
-RoboX D9M 的系统编译适用于 Ubuntu 编译环境。请先准备 Ubuntu 主机，并确保网络连接正常。
+推荐使用 Ubuntu 24.04 主机编译 RoboX D9M 系统。请确保主机网络连接正常。
 
 ## 获取并运行编译脚本
 
